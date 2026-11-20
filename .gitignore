@@ -1,0 +1,6 @@
+replication/data/
+replication/results/
+replication/reports/
+replication/logs/
+__pycache__/
+*.pyc

@@ -1,0 +1,1 @@
+Vendored from https://github.com/effl-lab/Idis @ c80f3516c7d35de8378a15cccb91692d5d705136 (MIT). Unmodified.

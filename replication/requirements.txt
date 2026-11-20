@@ -1,0 +1,16 @@
+# Python 3.11, CUDA 12.8 (matches the Idis authors' environment)
+torch==2.10.0
+transformers==5.6.0
+vllm==0.19.1
+accelerate==1.13.0
+qwen-vl-utils==0.0.14
+pillow==11.3.0
+numpy==2.2.6
+pandas==2.3.3
+openpyxl==3.1.5
+matplotlib==3.10.7   # typographic overlay font (DejaVuSans-Bold)
+tqdm==4.67.1
+wilds==2.0.1         # download_data.py --source wilds (Stanford-host fallback for Waterbirds)
+huggingface_hub         # download_idis_visual.py (Idis-perception visual distractors) -- unpinned,
+                        # transformers/vllm/accelerate/wilds all pull it in too with their own version
+                        # constraints; pinning a specific version here conflicts with those
