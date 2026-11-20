@@ -1,0 +1,14 @@
+{
+  "Idis": {
+    "url": "https://github.com/effl-lab/Idis",
+    "commit": "c80f3516c7d35de8378a15cccb91692d5d705136",
+    "license": "Idis/LICENSE",
+    "contents": "Unmodified upstream source snapshot, excluding .git. Reference only; our launchers do not execute it."
+  },
+  "UniDoc-Bench": {
+    "url": "https://github.com/SalesforceAIResearch/UniDoc-Bench",
+    "commit": "622f9c56e27bbe04c28b34b6ca8c8f0816a5df50",
+    "license": "UniDoc-Bench/LICENSE.txt",
+    "contents": "Unmodified evaluation sources, README and license. Reference only; the upstream correctness.py has syntax errors."
+  }
+}

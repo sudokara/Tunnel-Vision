@@ -1,0 +1,4 @@
+# Codex judging and summary generation use the Python standard library only.
+# This optional dependency is needed ONLY for --backend gemini.
+google-genai>=1.42.0,<3
+
