@@ -1,0 +1,56 @@
+[
+  {
+    "category": "Improved correctness",
+    "question_id": "e24dafb474406c89eb3b",
+    "question": "Which parts make up the structural design of the LAPTA system, detailing both the interactive and data-storage elements?",
+    "reference": "The LAPTA system architecture consists of two modules: the online and offline modules. The online module handles user interaction and location detection by locating the user and displaying nearby locations. The offline module stores user past search behavior and matches it with the locations dataset to generate a user preference set. These preferences are then used by the recommendation engine to generate personalized suggestions.",
+    "answers": [
+      "The structural design of the LAPTA system consists of two main modules: the online module and the offline module. The online module handles user interaction, including locating the user, displaying nearby locations, and operating the recommendation engine. The offline module manages data storage and processing, comprising the storage of users’ past search behavior, the locations dataset, user preference generation, and the user preference set. This division is detailed in the text describing the system architecture and illustrated in Figure 8.",
+      "The structural design of the LAPTA system consists of two main modules: the online module (interactive elements) and the offline module (data-storage elements). The online module includes user interaction components such as \"Locate User,\" \"Display Nearby Locations,\" and the \"Recommendation Engine,\" which handle real-time user interactions like searching for current locations and viewing locations based on detected location. The offline module encompasses data-storage elements including \"User Past Search Behaviour,\" \"Locations Dataset,\" \"User Preference Generation,\" and \"User Preference Set,\" which store users’ historical search behavior, match it with locations to generate user preferences, and provide the stored preference dataset to support personalized recommendations."
+    ],
+    "reasoning_tokens": [
+      901,
+      482
+    ],
+    "correct": [
+      false,
+      true
+    ]
+  },
+  {
+    "category": "Worsened correctness",
+    "question_id": "ff5220550dd80f908944",
+    "question": "What is the specified length for wire preparation for the Phoenix SPTAF 1/4-5,0-IL used by Tridonic?",
+    "reference": "The wire preparation length is 8 mm.",
+    "answers": [
+      "8 mm",
+      "8.5 – 9.5 mm"
+    ],
+    "reasoning_tokens": [
+      632,
+      202
+    ],
+    "correct": [
+      true,
+      false
+    ]
+  },
+  {
+    "category": "Both correct; shorter reasoning",
+    "question_id": "d51cfb5084b821462abb",
+    "question": "What are the differences in the percentage allocation of operating expenses such as electricity, wages, asset write-off, and miscellaneous costs between the hydroponic cultivation approach using traditional lighting and the intended OZEPf configuration?",
+    "reference": "In the artificial light type hydroponic cultivation, the percentage allocation of operating expenses is: electricity 27%, labor costs 19%, depreciation cost 27%, and other expenses 27%. In the intended OZEPf configuration, the allocation is: electricity 0%, labor costs 35%, depreciation cost 35%, and other expenses 30%. The main differences are that OZEPf eliminates electricity costs, and the shares of labor, depreciation, and miscellaneous costs increase compared to the traditional approach.",
+    "answers": [
+      "The differences in percentage allocation of operating expenses between the traditional artificial light hydroponic cultivation and the OZEPf target are as follows:  \n- **Electricity (Electric cost)**: Artificial light type allocates 27%, while OZEPf allocates 0%, resulting in a 27 percentage point reduction for OZEPf.  \n- **Wages (Labor costs)**: Artificial light type allocates 19%, while OZEPf allocates 35%, resulting in a 16 percentage point increase for OZEPf.  \n- **Asset write-off (Depreciation cost)**: Artificial light type allocates 27%, while OZEPf allocates 35%, resulting in an 8 percentage point increase for OZEPf.  \n- **Miscellaneous costs (Other expenses)**: Artificial light type allocates 27%, while OZEPf allocates 30%, resulting in a 3 percentage point increase for OZEPf.  \nThese differences are derived from Figure 9, which compares cost allocations between the two systems.",
+      "The differences in percentage allocation of operating expenses between the traditional lighting hydroponic cultivation approach and the OZEPf configuration are as follows:  \n- **Electricity**: The traditional lighting approach allocates 27%, while OZEPf allocates 0%, resulting in OZEPf having a 27 percentage point lower allocation.  \n- **Wages (Labor costs)**: The traditional lighting approach allocates 19%, while OZEPf allocates 35%, resulting in OZEPf having a 16 percentage point higher allocation.  \n- **Asset write-off (Depreciation cost)**: The traditional lighting approach allocates 27%, while OZEPf allocates 35%, resulting in OZEPf having an 8 percentage point higher allocation.  \n- **Miscellaneous costs (Other expenses)**: The traditional lighting approach allocates 27%, while OZEPf allocates 30%, resulting in OZEPf having a 3 percentage point higher allocation."
+    ],
+    "reasoning_tokens": [
+      2633,
+      1248
+    ],
+    "correct": [
+      true,
+      true
+    ]
+  }
+]
