@@ -8,6 +8,8 @@ LAUNCH_DIR="${TV_LAUNCH_DIR:-$PWD}"
 QUESTIONS="${NUM_QUESTIONS:-200}"
 RESPONSES="${NUM_RESPONSES:-2}"
 PRECISION="${PRECISION:-bf16}"
+PROMPT_VARIANT="${PROMPT_VARIANT:-base}"
+MANIFEST_FILE=""
 RUN_NAME="${RUN_NAME:-delta_a100_200_r2_bf16}"
 DATA_ROOT="${DATA_ROOT:-${SCRATCH:-$REPO_ROOT}/tunnel-vision/data/unidoc}"
 RESULTS_ROOT="${RESULTS_ROOT:-$REPO_ROOT/results}"
@@ -40,6 +42,8 @@ Usage: ./run_experiment.sh [options] [-- additional-inference-options]
   --questions N             Default 200; the 50-question pilot is a nested subset
   --responses N             Default 2
   --precision bf16|fp16     Unquantized weights only
+  --prompt-variant NAME     base (default), idis (literal excerpt), document_guided (adaptation)
+  --manifest PATH           Reuse an exact saved manifest; overrides --questions and skips preparation
   --run-name NAME           Unique output directory name; default delta_a100_200_r2_bf16
   --data-root PATH          Dataset/manifests cache
   --results-root PATH       Parent of run directories
@@ -75,6 +79,8 @@ while (($#)); do
     --questions) QUESTIONS="$2"; shift 2 ;;
     --responses) RESPONSES="$2"; shift 2 ;;
     --precision) PRECISION="$2"; shift 2 ;;
+    --prompt-variant) PROMPT_VARIANT="$2"; shift 2 ;;
+    --manifest) MANIFEST_FILE="$2"; shift 2 ;;
     --run-name) RUN_NAME="$2"; shift 2 ;;
     --data-root) DATA_ROOT="$2"; shift 2 ;;
     --results-root) RESULTS_ROOT="$2"; shift 2 ;;
@@ -89,10 +95,15 @@ while (($#)); do
 done
 [[ "$QUESTIONS" =~ ^[1-9][0-9]*$ && "$RESPONSES" =~ ^[1-9][0-9]*$ ]] || { echo "Positive question/response counts required" >&2; exit 2; }
 [[ "$PRECISION" == bf16 || "$PRECISION" == fp16 ]] || { echo "Precision must be bf16 or fp16" >&2; exit 2; }
+[[ "$PROMPT_VARIANT" == base || "$PROMPT_VARIANT" == idis || "$PROMPT_VARIANT" == document_guided ]] || { echo "Invalid prompt variant" >&2; exit 2; }
 [[ "$RUN_NAME" =~ ^[A-Za-z0-9_.-]+$ && "$RUN_NAME" != . && "$RUN_NAME" != .. ]] || { echo "Invalid run name" >&2; exit 2; }
 [[ "$DATA_ROOT" == /* ]] || DATA_ROOT="$LAUNCH_DIR/$DATA_ROOT"
 [[ "$RESULTS_ROOT" == /* ]] || RESULTS_ROOT="$LAUNCH_DIR/$RESULTS_ROOT"
 [[ "$VENV_DIR" == /* ]] || VENV_DIR="$LAUNCH_DIR/$VENV_DIR"
+if [[ -n "$MANIFEST_FILE" ]]; then
+  [[ "$MANIFEST_FILE" == /* ]] || MANIFEST_FILE="$LAUNCH_DIR/$MANIFEST_FILE"
+  [[ -f "$MANIFEST_FILE" ]] || { echo "Manifest not found: $MANIFEST_FILE" >&2; exit 2; }
+fi
 mkdir -p "$RESULTS_ROOT/$RUN_NAME"
 
 if ((SUBMIT)); then
@@ -135,7 +146,12 @@ PY="$VENV_DIR/bin/python"
 if ((!PREPARE_ONLY)); then
   "$PY" -c 'import torch; assert torch.cuda.is_available(), "No CUDA GPU: use --submit or a GPU allocation"'
 fi
-"$PY" -m tunnel_vision.prepare --data-root "$DATA_ROOT" --sizes 50 200 "$QUESTIONS" --image-subset-size "$QUESTIONS"
+if [[ -z "$MANIFEST_FILE" ]]; then
+  "$PY" -m tunnel_vision.prepare --data-root "$DATA_ROOT" --sizes 50 200 "$QUESTIONS" --image-subset-size "$QUESTIONS"
+  MANIFEST_FILE="$DATA_ROOT/manifest_$QUESTIONS.jsonl"
+else
+  echo "Using saved manifest: $MANIFEST_FILE (gold images must already exist under $DATA_ROOT)"
+fi
 if ((PREPARE_ONLY)); then
   echo "Prepared manifests and gold images. No inference or judging performed."
   exit 0
@@ -144,9 +160,9 @@ FLAGS=()
 ((CPU_OFFLOAD)) && FLAGS+=(--cpu-offload)
 ((RETRY_FAILED)) && FLAGS+=(--retry-failed)
 set +e
-"$PY" -m tunnel_vision.infer --manifest "$DATA_ROOT/manifest_$QUESTIONS.jsonl" \
+"$PY" -m tunnel_vision.infer --manifest "$MANIFEST_FILE" \
   --data-root "$DATA_ROOT" --output-dir "$RESULTS_ROOT/$RUN_NAME" \
-  --responses "$RESPONSES" --precision "$PRECISION" \
+  --responses "$RESPONSES" --precision "$PRECISION" --prompt-variant "$PROMPT_VARIANT" \
   --max-context-tokens "$MAX_CONTEXT_TOKENS" --max-new-tokens "$MAX_NEW_TOKENS" \
   --max-image-tokens "$MAX_IMAGE_TOKENS" "${FLAGS[@]}" "${EXTRA[@]}"
 INFERENCE_STATUS=$?

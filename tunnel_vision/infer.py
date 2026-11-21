@@ -13,7 +13,7 @@ from pathlib import Path
 from . import MODEL_ID, MODEL_REVISION
 from .common import append_jsonl, digest, exclusive_lock, read_jsonl, utc_now, write_json, write_jsonl
 from .parsing import decode_generation
-from .prompts import PROMPT_VERSION, build_messages
+from .prompts import PROMPT_VERSION, PROMPT_VARIANTS, build_messages, task_prompt
 
 
 class ContextOverflow(ValueError):
@@ -27,12 +27,15 @@ def response_seed(question_id, sample_id, base_seed):
 def run_config(args, rows):
     keys = ("model_id", "model_revision", "precision", "responses", "response_seed",
             "max_new_tokens", "max_context_tokens", "max_image_tokens", "temperature",
-            "top_p", "attn_implementation", "cpu_offload", "gpu_weight_memory", "cpu_weight_memory")
+            "top_p", "attn_implementation", "cpu_offload", "gpu_weight_memory", "cpu_weight_memory",
+            "prompt_variant")
     implementation = {name: Path(__file__).with_name(name).read_text()
                       for name in ["infer.py", "parsing.py", "prompts.py", "common.py"]}
-    return {**{k: getattr(args, k) for k in keys}, "prompt_version": PROMPT_VERSION,
+    return {**{k: getattr(args, k) for k in keys},
+            "prompt_version": PROMPT_VERSION if args.prompt_variant == "base" else f"{PROMPT_VERSION}-{args.prompt_variant}",
+            "prompt_template": task_prompt("{question}", args.prompt_variant),
             "implementation_hash": digest(implementation),
-            "prompt_hash": digest(build_messages("QUESTION", [("PAGE", "IMAGE")])),
+            "prompt_hash": digest(build_messages("QUESTION", [("PAGE", "IMAGE")], args.prompt_variant)),
             "manifest_hash": digest(rows)}
 
 
@@ -151,7 +154,8 @@ def run(args):
                             raise ValueError("Evidence path escapes --data-root")
                         with Image.open(filename) as image:
                             images.append(image.convert("RGB"))
-                    messages = build_messages(row["question"], list(zip(row["gold_page_ids"], images)))
+                    messages = build_messages(row["question"], list(zip(row["gold_page_ids"], images)),
+                                              args.prompt_variant)
                     prompt = processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
                     inputs = processor(text=[prompt], images=images, return_tensors="pt", padding=True)
                     input_tokens = int(inputs["input_ids"].shape[-1])
@@ -230,6 +234,8 @@ def main():
     parser.add_argument("--output-dir", required=True)
     parser.add_argument("--model-id", default=MODEL_ID)
     parser.add_argument("--model-revision", default=MODEL_REVISION)
+    parser.add_argument("--prompt-variant", choices=PROMPT_VARIANTS, default="base",
+                        help="base: task only; idis: exact two-sentence excerpt; document_guided: project adaptation")
     parser.add_argument("--precision", choices=["bf16", "fp16"], default="bf16")
     parser.add_argument("--cpu-offload", action="store_true", help="Keep unquantized weights; offload layers to CPU/disk")
     parser.add_argument("--gpu-weight-memory", default="10GiB", help="GPU weight budget when offloading; reserve room for KV cache/vision")

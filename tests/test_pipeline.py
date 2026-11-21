@@ -9,7 +9,7 @@ from tunnel_vision.infer import init_run, response_seed
 from tunnel_vision.judge import judge, validate_items
 from tunnel_vision.parsing import decode_generation, parse_final
 from tunnel_vision.prepare import balanced_order, image_identity, normalize
-from tunnel_vision.prompts import build_messages
+from tunnel_vision.prompts import build_messages, IDIS_GUIDANCE, DOCUMENT_GUIDANCE
 from tunnel_vision.summarize import evidence_scores, summarize
 from tunnel_vision import DOMAINS, MODALITIES
 
@@ -68,6 +68,29 @@ def test_paths_and_all_gold_pages_preserved():
     text = json.dumps(messages)
     assert "secret" not in text and "main object" not in text and "visual attributes" not in text
     assert sum(item["type"] == "image" for item in messages[0]["content"]) == 2
+
+
+def test_prompt_variants_preserve_baseline_and_page_inputs():
+    pages = [("page1", "IMAGE1"), ("page2", "IMAGE2")]
+    base = build_messages("QUESTION", pages)
+    original = (
+        "Question: QUESTION\n\n"
+        "Answer the question using the provided document pages.\n"
+        "Return your final response in this format:\n"
+        "<answer>Your answer</answer>\n"
+        '<evidence>["supporting page identifier", "another identifier if needed"]</evidence>\n'
+        "Use the exact document page identifiers displayed with the images."
+    )
+    assert base[0]["content"][-1]["text"] == original
+    for variant, guidance in [("idis", IDIS_GUIDANCE), ("document_guided", DOCUMENT_GUIDANCE)]:
+        messages = build_messages("QUESTION", pages, variant)
+        assert messages[0]["content"][:-1] == base[0]["content"][:-1]
+        text = messages[0]["content"][-1]["text"]
+        assert guidance in text
+        assert text.replace(guidance + "\n", "") == original
+        assert digest(messages) != digest(base)
+    with pytest.raises(ValueError, match="Unknown prompt variant"):
+        build_messages("QUESTION", pages, "typo")
 
 
 class Tokenizer:
@@ -179,7 +202,8 @@ def test_local_judge_resume_and_no_reasoning_leak(tmp_path, monkeypatch):
     assert len(read_jsonl(tmp_path / "audit_sample.jsonl")) == 2
 
 
-def test_inference_loop_without_gpu(tmp_path, monkeypatch):
+@pytest.mark.parametrize("variant", ["base", "idis"])
+def test_inference_loop_without_gpu(tmp_path, monkeypatch, variant):
     import torch
     from PIL import Image
     from tunnel_vision.infer import main
@@ -201,6 +225,7 @@ def test_inference_loop_without_gpu(tmp_path, monkeypatch):
 
         def apply_chat_template(self, messages, **kwargs):
             assert "gold_answer" not in json.dumps(messages, default=str)
+            assert (IDIS_GUIDANCE in messages[0]["content"][-1]["text"]) == (variant == "idis")
             return "prompt"
 
         def __call__(self, **kwargs):
@@ -220,17 +245,25 @@ def test_inference_loop_without_gpu(tmp_path, monkeypatch):
     monkeypatch.setattr("sys.argv", ["infer", "--manifest", str(tmp_path / "manifest_input.jsonl"),
         "--data-root", str(tmp_path), "--output-dir", str(tmp_path / "run"),
         "--precision", "fp16", "--responses", "2", "--max-new-tokens", "512",
-        "--max-context-tokens", "16384"])
+        "--max-context-tokens", "16384", "--prompt-variant", variant])
     main()
     records = read_jsonl(tmp_path / "run/predictions.jsonl")
     assert len(records) == 2 and all(r["status"] == "ok" for r in records)
     assert records[0]["seed"] != records[1]["seed"]
     assert records[0]["final_answer"] == "20 kg"
+    config = json.loads((tmp_path / "run/run.json").read_text())["config"]
+    assert config["prompt_variant"] == variant
+    assert (IDIS_GUIDANCE in config["prompt_template"]) == (variant == "idis")
     main()
     assert len(calls) == 2
     # Context overflow must be recorded for every response, without dropping pages.
     import sys
     overflow_args = list(sys.argv)
+    changed_prompt_args = list(sys.argv)
+    changed_prompt_args[changed_prompt_args.index("--prompt-variant") + 1] = "idis" if variant == "base" else "base"
+    monkeypatch.setattr(sys, "argv", changed_prompt_args)
+    with pytest.raises(ValueError, match="NEW"):
+        main()
     overflow_args[overflow_args.index("--output-dir") + 1] = str(tmp_path / "overflow")
     overflow_args[overflow_args.index("--max-context-tokens") + 1] = "513"
     monkeypatch.setattr(sys, "argv", overflow_args)
@@ -369,13 +402,18 @@ def test_slurm_submission_is_one_gpu_and_preserves_parameters(tmp_path, monkeypa
     fake.write_text('#!/bin/bash\nprintf "%s\\n" "$@" > "$TEST_SBATCH_ARGS"\n')
     fake.chmod(0o755)
     args_file = tmp_path / "args.txt"
+    manifest = tmp_path / "baseline manifest.jsonl"
+    write_jsonl(manifest, [example()])
     env = {**os.environ, "PATH": str(binary) + ":" + os.environ["PATH"], "TEST_SBATCH_ARGS": str(args_file)}
     subprocess.run(["bash", str(root / "run_experiment.sh"), "--submit", "--account", "test-account",
         "--questions", "50", "--responses", "1", "--run-name", "test_submit",
+        "--prompt-variant", "idis", "--manifest", str(manifest),
         "--results-root", str(tmp_path / "results with spaces")], check=True, env=env)
     submitted = args_file.read_text().splitlines()
     assert "--gpus-per-node=1" in submitted and "--account=test-account" in submitted
     assert "--submit" not in submitted
     assert str(root / "run_experiment.sh") in submitted
     assert str(tmp_path / "results with spaces") in submitted
+    assert submitted[submitted.index("--prompt-variant") + 1] == "idis"
+    assert submitted[submitted.index("--manifest") + 1] == str(manifest)
 
