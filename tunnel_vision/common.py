@@ -42,28 +42,28 @@ def read_jsonl(path, repair_tail=False):
     return rows
 
 
-def write_json(path, value):
+@contextmanager
+def _atomic_write(path):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name(path.name + ".tmp")
     with temporary.open("w", encoding="utf-8") as f:
-        json.dump(value, f, ensure_ascii=False, indent=2, allow_nan=False)
-        f.write("\n")
+        yield f
         f.flush()
         os.fsync(f.fileno())
     temporary.replace(path)
+
+
+def write_json(path, value):
+    with _atomic_write(path) as f:
+        json.dump(value, f, ensure_ascii=False, indent=2, allow_nan=False)
+        f.write("\n")
 
 
 def write_jsonl(path, rows):
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(path.name + ".tmp")
-    with temporary.open("w", encoding="utf-8") as f:
+    with _atomic_write(path) as f:
         for row in rows:
             f.write(json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n")
-        f.flush()
-        os.fsync(f.fileno())
-    temporary.replace(path)
 
 
 def append_jsonl(path, row):
@@ -92,5 +92,9 @@ def exclusive_lock(path):
             fcntl.flock(f, fcntl.LOCK_UN)
 
 
-def latest_records(path, key_fields=("question_id", "sample_id")):
-    return {tuple(r[k] for k in key_fields): r for r in read_jsonl(path)}
+def example_id(row):
+    return row.get("example_id", row["question_id"])
+
+
+def latest_records(path, repair_tail=False):
+    return {(example_id(r), r["sample_id"]): r for r in read_jsonl(path, repair_tail=repair_tail)}

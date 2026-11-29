@@ -2,7 +2,7 @@
 import argparse
 from pathlib import Path
 
-from .common import append_jsonl, digest, exclusive_lock, latest_records, read_jsonl, utc_now
+from .common import append_jsonl, digest, example_id, exclusive_lock, latest_records, read_jsonl, utc_now
 
 
 def adjudicate(run_dir, audit_file):
@@ -14,7 +14,7 @@ def adjudicate(run_dir, audit_file):
         for item in read_jsonl(audit_file):
             if item.get("human_correct") is None and item.get("human_coverage") is None:
                 continue
-            key = (item["question_id"], item["sample_id"])
+            key = (example_id(item), item["sample_id"])
             prediction = predictions.get(key)
             if prediction is None or item["judge"]["prediction_hash"] != digest(prediction):
                 raise ValueError(f"Audit is stale or does not match this run: {key}")
@@ -23,10 +23,12 @@ def adjudicate(run_dir, audit_file):
                 raise ValueError(f"Fill both human_correct and one boolean per claim: {key}")
             if item["human_correct"] and not all(coverage):
                 raise ValueError(f"Correct label contradicts incomplete coverage: {key}")
-            record = {"question_id": key[0], "sample_id": key[1], "prediction_hash": digest(prediction),
+            record = {"question_id": item["question_id"], "sample_id": key[1], "prediction_hash": digest(prediction),
                 "correct": item["human_correct"], "coverage": coverage,
                 "completeness": sum(coverage) / len(coverage), "needs_review": False,
                 "source": "human", "explanation": item.get("human_notes", "")}
+            if "example_id" in item:
+                record["example_id"] = item["example_id"]
             if existing.get(key) and all(existing[key].get(k) == v for k, v in record.items()):
                 continue
             append_jsonl(output, {**record, "created_at": utc_now()})

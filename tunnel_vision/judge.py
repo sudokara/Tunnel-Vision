@@ -8,7 +8,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from .common import append_jsonl, digest, exclusive_lock, latest_records, read_jsonl, utc_now, write_json, write_jsonl
+from .common import append_jsonl, digest, example_id, exclusive_lock, latest_records, read_jsonl, utc_now, write_json, write_jsonl
 from .judge_prompts import CLAIM_INSTRUCTIONS, CLAIM_SCHEMA, GRADE_INSTRUCTIONS, GRADE_SCHEMA, RUBRIC_ID
 
 
@@ -117,18 +117,23 @@ def judge(args):
     manifest = read_jsonl(root / "manifest.jsonl")
     if digest(manifest) != run["config"]["manifest_hash"]:
         raise ValueError("Run manifest hash mismatch")
-    by_id = {q["question_id"]: q for q in manifest}
+    by_id = {example_id(q): q for q in manifest}
+    by_question = {}
+    for q in manifest:
+        old = by_question.setdefault(q["question_id"], q)
+        if (old["question"], old["gold_answer"]) != (q["question"], q["gold_answer"]):
+            raise ValueError("Variants of one question have different references")
     predictions = latest_records(root / "predictions.jsonl")
     if any(p["run_fingerprint"] != run["run_fingerprint"] for p in predictions.values()):
         raise ValueError("Prediction fingerprint mismatch")
     candidates = sorted([p for p in predictions.values() if p["status"] == "ok" and p.get("final_answer")],
-                        key=lambda p: (p["question_id"], p["sample_id"]))
-    if any(p["question_id"] not in by_id for p in candidates):
+                        key=lambda p: (example_id(p), p["sample_id"]))
+    if any(example_id(p) not in by_id or p["question_id"] != by_id[example_id(p)]["question_id"] for p in candidates):
         raise ValueError("Unexpected prediction question ID")
     if args.dry_run:
         preview = [{"question_id": p["question_id"], "sample_id": p["sample_id"],
-                    "question": by_id[p["question_id"]]["question"],
-                    "reference_answer": by_id[p["question_id"]]["gold_answer"],
+                    "question": by_id[example_id(p)]["question"],
+                    "reference_answer": by_id[example_id(p)]["gold_answer"],
                     "candidate_final_answer": p["final_answer"]}
                    for p in candidates[:args.batch_size]]
         write_json(root / "judge_preview.json", {"rubric_id": RUBRIC_ID,
@@ -149,10 +154,9 @@ def judge(args):
         write_json(config_path, {"config": provider_config, "codex_version": version,
                                  "run_fingerprint": run["run_fingerprint"]})
         out = root / f"judgments{suffix}.jsonl"
-        read_jsonl(out, repair_tail=True)
-        done = latest_records(out)
-        todo = [p for p in candidates if (p["question_id"], p["sample_id"]) not in done or
-                done[(p["question_id"], p["sample_id"])]["prediction_hash"] != digest(p)]
+        done = latest_records(out, repair_tail=True)
+        todo = [p for p in candidates if (example_id(p), p["sample_id"]) not in done or
+                done[(example_id(p), p["sample_id"])]["prediction_hash"] != digest(p)]
         if args.limit is not None:
             todo = todo[:args.limit]
         if not todo:
@@ -166,7 +170,7 @@ def judge(args):
             def cache_key(q):
                 return digest([provider_config, q["question_id"], q["question"], q["gold_answer"]])
 
-            questions = [by_id[qid] for qid in sorted({p["question_id"] for p in todo})]
+            questions = [by_question[qid] for qid in sorted({p["question_id"] for p in todo})]
             missing = [q for q in questions if cache_key(q) not in cached]
             for batch in chunks(missing, args.batch_size):
                 items = [{"question_id": q["question_id"], "question": q["question"],
@@ -174,35 +178,40 @@ def judge(args):
                 result, prompt_hash = request(provider, CLAIM_INSTRUCTIONS, CLAIM_SCHEMA, items,
                                              "claims", args.retries, args.retry_delay)
                 for item in result:
-                    record = {**item, "cache_key": cache_key(by_id[item["question_id"]]),
+                    record = {**item, "cache_key": cache_key(by_question[item["question_id"]]),
                               "judge": provider_config, "prompt_hash": prompt_hash, "created_at": utc_now()}
                     append_jsonl(cache_path, record)
                     cached[record["cache_key"]] = record
                 print(f"Cached reference claims for {len(batch)} questions", flush=True)
 
             for batch in chunks(todo, args.batch_size):
-                items = [{"question_id": p["question_id"], "sample_id": p["sample_id"],
-                    "question": by_id[p["question_id"]]["question"],
-                    "reference_answer": by_id[p["question_id"]]["gold_answer"],
-                    "required_claims": cached[cache_key(by_id[p["question_id"]])]["claims"],
-                    "candidate_final_answer": p["final_answer"]} for p in batch]
+                # Opaque IDs hide variant names such as nearby_2_middle from the judge.
+                opaque = {(digest([example_id(p), p["sample_id"]])[:20], p["sample_id"]): p for p in batch}
+                items = [{"question_id": key[0], "sample_id": p["sample_id"],
+                    "question": by_question[p["question_id"]]["question"],
+                    "reference_answer": by_question[p["question_id"]]["gold_answer"],
+                    "required_claims": cached[cache_key(by_question[p["question_id"]])]["claims"],
+                    "candidate_final_answer": p["final_answer"]} for key, p in opaque.items()]
                 result, prompt_hash = request(provider, GRADE_INSTRUCTIONS, GRADE_SCHEMA, items,
                                              "grade", args.retries, args.retry_delay)
                 for item in result:
-                    p = predictions[(item["question_id"], item["sample_id"])]
-                    record = {**item, "prediction_hash": digest(p), "judge": provider_config,
+                    p = opaque[(item["question_id"], item["sample_id"])]
+                    record = {**item, "question_id": p["question_id"], "prediction_hash": digest(p), "judge": provider_config,
                         "prompt_hash": prompt_hash, "created_at": utc_now(),
-                        "claims": cached[cache_key(by_id[item["question_id"]])]["claims"],
+                        "claims": cached[cache_key(by_question[p["question_id"]])]["claims"],
                         "completeness": sum(item["coverage"]) / len(item["coverage"])}
+                    if "example_id" in p:
+                        record["example_id"] = p["example_id"]
                     append_jsonl(out, record)
                 print(f"Saved {len(batch)} response judgments", flush=True)
         judged = latest_records(out)
         audit = []
         for p in sorted(candidates, key=lambda p: digest([42, p["question_id"], p["sample_id"]])):
-            item = judged.get((p["question_id"], p["sample_id"]))
+            item = judged.get((example_id(p), p["sample_id"]))
             if item and item["prediction_hash"] == digest(p):
-                q = by_id[p["question_id"]]
-                audit.append({"question_id": q["question_id"], "sample_id": p["sample_id"],
+                q = by_id[example_id(p)]
+                audit.append({"question_id": q["question_id"], **({"example_id": example_id(p)} if "example_id" in p else {}),
+                    "sample_id": p["sample_id"],
                     "question": q["question"], "reference_answer": q["gold_answer"],
                     "candidate_final_answer": p["final_answer"], "gold_page_ids": q["gold_page_ids"],
                     "domain": q["domain"], "answer_type": q["answer_type"], "judge": item,

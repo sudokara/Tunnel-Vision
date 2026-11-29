@@ -81,6 +81,28 @@ def load_qa(data_root, revision, qa_dir=None):
     return rows
 
 
+def download_images(paths, root, workers, revision=DATASET_REVISION):
+    from huggingface_hub import hf_hub_download
+    from PIL import Image
+
+    def download(path):
+        filename = hf_hub_download(DATASET_ID, path, repo_type="dataset", revision=revision,
+                                   local_dir=str(root))
+        with Image.open(filename) as image:
+            image.verify()
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        try:
+            for i, _ in enumerate(pool.map(download, paths), 1):
+                if i % 100 == 0 or i == len(paths):
+                    print(f"Downloaded and verified {i}/{len(paths)} images", flush=True)
+        except BaseException:
+            # Cancel queued requests rather than flooding an already rate-limited server.
+            pool.shutdown(wait=False, cancel_futures=True)
+            raise
+    return len(paths)
+
+
 def prepare(args):
     root = Path(args.data_root)
     root.mkdir(parents=True, exist_ok=True)
@@ -118,23 +140,11 @@ def prepare(args):
             "max_gold_pages": max(len(r["gold_image_paths"]) for r in selected),
         })
         if not args.skip_images:
-            from huggingface_hub import hf_hub_download
-            from PIL import Image
             image_size = args.image_subset_size or master_size
             if image_size < 1 or image_size > master_size:
                 raise ValueError("--image-subset-size must be within the master selection")
             paths = sorted({p for row in selected[:image_size] for p in row["gold_image_paths"]})
-
-            def download(path):
-                filename = hf_hub_download(DATASET_ID, path, repo_type="dataset",
-                    revision=args.revision, local_dir=str(root))
-                with Image.open(filename) as im:
-                    im.verify()
-
-            with ThreadPoolExecutor(max_workers=args.download_workers) as pool:
-                for i, _ in enumerate(pool.map(download, paths), 1):
-                    if i % 25 == 0 or i == len(paths):
-                        print(f"Verified {i}/{len(paths)} original gold page images", flush=True)
+            download_images(paths, root, args.download_workers, args.revision)
         print(json.dumps(json.loads(selection_path.read_text()), indent=2))
 
 

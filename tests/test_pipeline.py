@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from tunnel_vision.common import append_jsonl, digest, read_jsonl, write_jsonl
+from tunnel_vision.common import append_jsonl, digest, latest_records, read_jsonl, write_json, write_jsonl
 from tunnel_vision.infer import init_run, response_seed
 from tunnel_vision.judge import judge, validate_items
 from tunnel_vision.parsing import decode_generation, parse_final
@@ -145,6 +145,29 @@ def test_interrupted_tail_and_resume_guards(tmp_path):
     assert response_seed("q", 0, 1001) != response_seed("q", 1, 1001)
 
 
+@pytest.mark.parametrize("writer,value", [(write_json, {"value": float("nan")}),
+                                          (write_jsonl, [{"valid": True}, {"value": float("nan")}])])
+def test_failed_atomic_write_preserves_existing_file(tmp_path, writer, value):
+    path = tmp_path / "saved.json"
+    path.write_text("original data\n")
+    with pytest.raises(ValueError):
+        writer(path, value)
+    assert path.read_text() == "original data\n"
+
+
+def test_latest_records_keeps_variants_separate_and_repairs_interrupted_writes(tmp_path):
+    path = tmp_path / "predictions.jsonl"
+    legacy = {"question_id": "q1", "sample_id": 0, "status": "error"}
+    variant = {**legacy, "example_id": "q1__nearby_2_middle"}
+    updated = {**legacy, "status": "ok"}
+    write_jsonl(path, [legacy, variant, updated])
+    with path.open("ab") as f:
+        f.write(b'{"question_id":')
+    assert latest_records(path, repair_tail=True) == {("q1", 0): updated,
+                                                    (variant["example_id"], 0): variant}
+    assert read_jsonl(path) == [legacy, variant, updated]
+
+
 def test_incomplete_judging_never_becomes_full_accuracy(tmp_path):
     meta, _ = fixture_run(tmp_path)
     p0, p1 = prediction(meta, 0), prediction(meta, 1)
@@ -242,7 +265,7 @@ def test_inference_loop_without_gpu(tmp_path, monkeypatch, variant):
     for method in ["manual_seed_all", "synchronize", "reset_peak_memory_stats", "empty_cache"]:
         monkeypatch.setattr(torch.cuda, method, lambda *args, **kwargs: None)
     monkeypatch.setattr(torch.cuda, "max_memory_allocated", lambda: 100)
-    monkeypatch.setattr("sys.argv", ["infer", "--manifest", str(tmp_path / "manifest_input.jsonl"),
+    monkeypatch.setattr("sys.argv", ["infer", "--model-id", "Qwen/Qwen3-VL-8B-Thinking", "--manifest", str(tmp_path / "manifest_input.jsonl"),
         "--data-root", str(tmp_path), "--output-dir", str(tmp_path / "run"),
         "--precision", "fp16", "--responses", "2", "--max-new-tokens", "512",
         "--max-context-tokens", "16384", "--prompt-variant", variant])
