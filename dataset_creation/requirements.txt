@@ -1,0 +1,4 @@
+# Dataset preparation only: no CUDA, torch, transformers, or model API keys.
+pyarrow>=14,<24
+huggingface-hub>=0.26,<2
+Pillow>=10,<12
