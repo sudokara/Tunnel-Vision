@@ -3,7 +3,8 @@
 
 Clean UniDoc-Bench midpoint baseline. Original questions and **all annotated gold
 page images** are supplied to frozen Qwen3-VL-8B-Thinking. No added distractors,
-retriever, training, or Idis attribute-guiding prompt is used.
+retriever or training is used. The default baseline does not use the Idis
+attribute-guiding prompt; guided variants are explicitly selected below.
 
 ## Default experiments
 
@@ -101,7 +102,7 @@ Inside an existing **GPU allocation**, run the same script without `--submit`:
 ```
 
 `./run_experiment.sh --help` lists parameters. Defaults can also be set with
-`NUM_QUESTIONS`, `NUM_RESPONSES`, `PRECISION`, `RUN_NAME`, `DATA_ROOT`,
+`NUM_QUESTIONS`, `NUM_RESPONSES`, `PRECISION`, `PROMPT_VARIANT`, `RUN_NAME`, `DATA_ROOT`,
 `RESULTS_ROOT`, `VENV_DIR`, `DELTA_ACCOUNT`, `DELTA_PARTITION`, `WALLTIME`,
 `MAX_CONTEXT_TOKENS`, `MAX_NEW_TOKENS`, and `MAX_IMAGE_TOKENS`.
 Additional inference options follow `--`, for example `-- --response-seed 2001`.
@@ -137,6 +138,39 @@ interpreter and existing environment before installing or running GPU packages.
 
 **Neither launcher invokes judging.** The final summary command calculates
 only local metrics; semantic scores stay empty until local judging is performed.
+
+### Running the Idis prompt comparison
+
+Select `--prompt-variant idis` to add the exact two sentences:
+"First identify the main object. Base your reasoning only on that object's own visual attributes."
+The document-QA question, page inputs, and answer/evidence format stay the same.
+This transfers the quoted guidance, not the original nine-class classification task.
+
+Reuse the baseline run's saved manifest and cached images, with a new run name:
+
+```bash
+./run_experiment.sh --submit --account "$DELTA_ACCOUNT" \
+  --venv "$VENV_DIR" --data-root "$DATA_ROOT" \
+  --manifest "$PWD/results/BASELINE_RUN/manifest.jsonl" \
+  --responses 1 --precision bf16 --prompt-variant idis \
+  --run-name delta_a100_idis_r1 --time 02:00:00
+```
+
+Replace `BASELINE_RUN` with the actual folder name. Match the baseline's response
+count, precision, decoding settings, token limits, and seeds. `--manifest` overrides
+`--questions` and skips dataset preparation; the referenced images must already
+exist under `--data-root`. Inside an existing GPU allocation, omit `--submit`.
+The new run's `run.json` records the prompt variant, template, and hash.
+
+For a document-specific adaptation, use `--prompt-variant document_guided` and
+another new run name. It directs reasoning to relevant text, tables, and figures
+instead of an object's visual attributes. Label it as adapted guidance, not the
+verbatim Idis prompt. `--prompt-variant base` is the original unguided baseline.
+
+These code changes affect the implementation hash: retain the original code copy
+if resuming an older baseline. Existing outputs remain usable for local judging.
+For runs stopped by walltime, compare matching completed question/response IDs
+and report the actual sample count. Judge each run locally with the same rubric.
 
 ## Local judging with your Codex subscription
 
@@ -274,3 +308,13 @@ Sources: [Idis](https://github.com/effl-lab/Idis),
 [Qwen3-VL](https://github.com/QwenLM/Qwen3-VL),
 [Delta job guide](https://docs.ncsa.illinois.edu/systems/delta/en/latest/user_guide/running_jobs.html),
 [Codex scripted execution](https://learn.chatgpt.com/docs/non-interactive-mode).
+
+## Shared clean/noisy inference and LoRA training
+
+Start with [TRAINING.md](TRAINING.md) for the fresh-fork setup, dataset download,
+SFT runs, and DPO preference collection and training.
+
+See [training/README.md](training/README.md) for configurable Qwen3-VL 8B/2B
+inference, clean/distractor-aware SFT, and SFT-initialized DPO. Shared inputs load
+all context pages and preserve per-variant IDs. Training/judging are separate.
+Install [requirements-training.txt](requirements-training.txt) for LoRA support.
