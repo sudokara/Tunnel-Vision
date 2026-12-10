@@ -319,11 +319,12 @@ def test_notebook_mounts_drive_first_and_no_automatic_judge():
     assert "urllib" not in setup and "https://astral.sh" not in setup
 
 
-def test_notebook_stops_if_uv_install_fails(tmp_path):
+@pytest.mark.parametrize("notebook", ["run_in_colab.ipynb", "train_in_colab.ipynb"])
+def test_notebook_stops_if_uv_install_fails(tmp_path, notebook):
     import types
     from IPython.core.interactiveshell import InteractiveShell
     root = Path(__file__).resolve().parents[1]
-    nb = json.loads((root / "run_in_colab.ipynb").read_text())
+    nb = json.loads((root / notebook).read_text())
     source = next("".join(c["source"]) for c in nb["cells"]
                   if c["cell_type"] == "code" and "torch==2.10.0" in "".join(c["source"]))
     namespace = {"VENV_DIR": tmp_path / "venv"}
@@ -338,11 +339,12 @@ def test_notebook_stops_if_uv_install_fails(tmp_path):
 
 
 @pytest.mark.parametrize("compatible", [True, False])
-def test_colab_setup_reuses_only_a_working_python311_environment(tmp_path, compatible):
+@pytest.mark.parametrize("notebook", ["run_in_colab.ipynb", "train_in_colab.ipynb"])
+def test_colab_setup_reuses_only_a_working_python311_environment(tmp_path, compatible, notebook):
     import types
     from IPython.core.interactiveshell import InteractiveShell
     root = Path(__file__).resolve().parents[1]
-    nb = json.loads((root / "run_in_colab.ipynb").read_text())
+    nb = json.loads((root / notebook).read_text())
     setup = next("".join(c["source"]) for c in nb["cells"]
                  if c["cell_type"] == "code" and "torch==2.10.0" in "".join(c["source"]))
     bootstrap = setup.split('!"{PYTHON}" -m pip install --upgrade pip')[0]

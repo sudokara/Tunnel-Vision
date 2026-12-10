@@ -5,6 +5,43 @@ and DPO. Run commands in **Bash from the repository root**. Setup and dataset
 preparation need network access; model inference and training need **one allocated
 NVIDIA GPU**. These commands never invoke an LLM judge automatically.
 
+## Colab SFT
+
+Use [train_in_colab.ipynb](train_in_colab.ipynb) instead of the shell setup below:
+
+1. Build `output/tunnel-vision-code.zip` with `python3 scripts/package_code.py`.
+2. Open the notebook in Colab, select a GPU runtime, and run the Drive mount cell.
+3. Set `MODEL_ID` and `SFT_VARIANT` (`clean` or `distractor`); leave `RUN_MODE='smoke'`
+   initially. Upload the code ZIP when prompted, then run the remaining cells.
+4. After the smoke run succeeds, set `RUN_MODE='full'` and rerun from configuration.
+   It uses a separate output directory. Keep settings equal across SFT conditions.
+
+The notebook installs Python 3.11 and the pinned training dependencies, downloads
+the dataset to Drive, and stages selected images locally. No dataset ZIP is
+needed. An A100-class GPU is preferable for unquantized 8B training; configure the
+2B model for a smaller GPU and check memory with the smoke run. No quantization
+or CPU offload is used. Precision is selected from GPU capabilities; context is
+16,384 tokens by default. The notebook checkpoints every 25 optimizer steps in
+full mode, including validation, rather than the CLI's default 100 steps.
+
+Outputs live under `MyDrive/TunnelVision/training/<run_name>_<mode>/`, input
+snapshots under `sft_inputs/`, and terminal logs under `logs/`. Keep Drive quota
+available for optimizer checkpoints. After a disconnect, rerun setup with the
+same source/settings and set `RESUME_CHECKPOINT` to a finished checkpoint folder.
+Work after that checkpoint may be lost. Environments and model weights are local
+and must be restored after runtime resets. No DPO or judging runs automatically.
+
+For **noisy SFT in Colab**, set `SFT_VARIANT='distractor'`, first with
+`RUN_MODE='smoke'`, then `'full'`. Keep `RESUME_CHECKPOINT=None` for a new run.
+The default run name changes with the variant, so clean/noisy adapters stay
+separate. Reuse the same dataset; keep all other experimental settings matched.
+
+For Modal instead, see [MODAL.md](MODAL.md): the launcher sends local code,
+downloads data remotely, runs SFT followed by inference, and saves downloadable
+adapters, checkpoints and results in a persistent Modal Volume.
+The [noisy SFT walkthrough](MODAL.md#noisy-distractor-aware-sft) includes its smoke,
+training, resume, inference, and download commands.
+
 ## 1. Clone and install
 
 Replace `YOUR_GITHUB_USERNAME` with the owner of your fork, which must contain the
@@ -171,7 +208,7 @@ Run on an allocated GPU, using separate output directories:
   --eval-file "$DATASET/val_select.jsonl" \
   --data-root "$DATA_ROOT" --output-dir "$RUNS/sft_clean"
 
-# Distractor-aware SFT.
+# Noisy (distractor-aware) SFT, starting independently from the same base model.
 "$TV_PYTHON" -m tunnel_vision.train \
   --train-file "$DATASET/train_distractor_sft.jsonl" \
   --eval-file "$DATASET/val_select.jsonl" \
@@ -204,11 +241,19 @@ sbatch --account=YOUR_DELTA_ALLOCATION --partition=gpuA100x4 \
   --wrap='"$TV_PYTHON" -m tunnel_vision.train --train-file "$DATASET/train_clean_sft.jsonl" --eval-file "$DATASET/val_select.jsonl" --data-root "$DATA_ROOT" --output-dir "$RUNS/sft_clean"'
 ```
 
+For noisy SFT, submit the prepared distractor file to a separate run:
+
+```bash
+sbatch --account=YOUR_DELTA_ALLOCATION --partition=gpuA100x4 \
+  --nodes=1 --ntasks=1 --gpus-per-node=1 --cpus-per-task=4 --mem=48G \
+  --time=12:00:00 --export=ALL --chdir="$PWD" \
+  --job-name=sft_distractor --output="$RUNS/sft_distractor-%j.out" \
+  --wrap='"$TV_PYTHON" -m tunnel_vision.train --train-file "$DATASET/train_distractor_sft.jsonl" --eval-file "$DATASET/val_select.jsonl" --data-root "$DATA_ROOT" --output-dir "$RUNS/sft_distractor"'
+```
+
 Replace the allocation and adjust walltime using measured throughput. Twelve
-hours is an example request, not a runtime estimate. To submit distractor SFT,
-replace `train_clean_sft.jsonl` with `train_distractor_sft.jsonl` and use
-`sft_distractor` in the job name, log name, and output directory. Use the same
-submission pattern for the DPO command below. `run_experiment.sh` launches
+hours is an example request, not a runtime estimate. Use the same submission
+pattern for the DPO command below. `run_experiment.sh` launches
 inference; training uses `python -m tunnel_vision.train` directly.
 
 To resume, rerun the **original training command with the same settings** and add
