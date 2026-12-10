@@ -1,0 +1,1725 @@
+{
+  "run_dir": "/Users/sudokara/CMU/Fall 2026/10-623 GenAI/Project/downloads/distractor8b_v1/distractor8b_v1/inference/val_q16_r1_t8192",
+  "model_label": "Distractor SFT",
+  "conditions": [
+    "clean",
+    "random_2_middle",
+    "nearby_2_middle"
+  ],
+  "context_labels": [
+    "Clean",
+    "Random +2",
+    "Nearby +2"
+  ],
+  "bootstrap_repetitions": 5000,
+  "bootstrap_seed": 42,
+  "input_sha256": {
+    "run.json": "153dc7dccfcef51ca0ba52d13f63c2147a2c9c38d6fe1c3477df279fe3a6901e",
+    "manifest.jsonl": "fce68592f2fb92743250996e4c56ec3fe5b3fc79f303b6a8b5863c47a5ef3471",
+    "predictions.jsonl": "09dee1285d246c61e4d0c364de0b778bcd1af3e347f2f02a1424118e8b8490e5",
+    "judgments.jsonl": "2e290272109280d8f54deee84e4a2032153cd64332e26ba72a2cd00efdb213f5",
+    "human_judgments.jsonl": "2dfcab25873690567f08714765c0c421456be7caff7b133be24bb8830d16d714"
+  },
+  "unique_questions": 16,
+  "semantic_matched_questions": 16,
+  "semantic_question_ids": [
+    "3b5226a667c8243b4a42",
+    "5e00cd781180221a99f4",
+    "2318231386411cd71ca7",
+    "77534240e30139947d9b",
+    "4b1a39ccc3ebc24e784c",
+    "7bad567526ea5e9b847f",
+    "86ae64d2d5fa38f7cdac",
+    "c68ff577bfbc1f0601eb",
+    "7ea9f29839df87e8fc2b",
+    "b7ef1d20103d944d596c",
+    "044b30eb11e39ddb101e",
+    "110011d557b01ac1675f",
+    "08417202a6948e0520d9",
+    "dae626743a58c74362fe",
+    "52b844475137b2810351",
+    "765aa03cdd38de28e132"
+  ],
+  "human_adjudicated_responses": 7,
+  "responses_needing_review": 0,
+  "metrics": {
+    "correctness": [
+      {
+        "mean": 0.375,
+        "ci95": [
+          0.125,
+          0.625
+        ],
+        "n": 16
+      },
+      {
+        "mean": 0.375,
+        "ci95": [
+          0.125,
+          0.625
+        ],
+        "n": 16
+      },
+      {
+        "mean": 0.3125,
+        "ci95": [
+          0.125,
+          0.5625
+        ],
+        "n": 16
+      }
+    ],
+    "completeness": [
+      {
+        "mean": 0.5760416666666667,
+        "ci95": [
+          0.38125,
+          0.7645833333333333
+        ],
+        "n": 16
+      },
+      {
+        "mean": 0.6489583333333333,
+        "ci95": [
+          0.475,
+          0.8072916666666666
+        ],
+        "n": 16
+      },
+      {
+        "mean": 0.4979166666666667,
+        "ci95": [
+          0.29583333333333334,
+          0.6979166666666666
+        ],
+        "n": 16
+      }
+    ],
+    "evidence_f1": [
+      {
+        "mean": 0.8958333333333334,
+        "ci95": [
+          0.8125,
+          0.9583333333333334
+        ],
+        "n": 16
+      },
+      {
+        "mean": 0.8640873015873016,
+        "ci95": [
+          0.7182539682539683,
+          0.9732142857142857
+        ],
+        "n": 16
+      },
+      {
+        "mean": 0.7631944444444444,
+        "ci95": [
+          0.6763888888888889,
+          0.8541666666666666
+        ],
+        "n": 16
+      }
+    ],
+    "evidence_precision": [
+      {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 16
+      },
+      {
+        "mean": 0.9375,
+        "ci95": [
+          0.8125,
+          1.0
+        ],
+        "n": 16
+      },
+      {
+        "mean": 0.8020833333333334,
+        "ci95": [
+          0.6875,
+          0.9166666666666666
+        ],
+        "n": 16
+      }
+    ],
+    "evidence_recall": [
+      {
+        "mean": 0.84375,
+        "ci95": [
+          0.71875,
+          0.9375
+        ],
+        "n": 16
+      },
+      {
+        "mean": 0.8303571428571429,
+        "ci95": [
+          0.671875,
+          0.9553571428571429
+        ],
+        "n": 16
+      },
+      {
+        "mean": 0.8303571428571429,
+        "ci95": [
+          0.6964285714285714,
+          0.9375
+        ],
+        "n": 16
+      }
+    ],
+    "distractor_cited": [
+      {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 16
+      },
+      {
+        "mean": 0.0625,
+        "ci95": [
+          0.0,
+          0.1875
+        ],
+        "n": 16
+      },
+      {
+        "mean": 0.4375,
+        "ci95": [
+          0.1875,
+          0.6875
+        ],
+        "n": 16
+      }
+    ]
+  },
+  "questions": [
+    [
+      {
+        "question_id": "3b5226a667c8243b4a42",
+        "example_id": "3b5226a667c8243b4a42__clean",
+        "variant_id": "clean",
+        "num_distractors": 0,
+        "distractor_type": "clean",
+        "gold_position": "gold_only",
+        "domain": "commerce_manufacturing",
+        "answer_type": "image_plus_text_as_answer",
+        "question_type": "factual_retrieval",
+        "gold_pages": 2,
+        "source_document_ids": [
+          "commerce_manufacturing/0240392"
+        ],
+        "source_document_keys": [
+          "0240392"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.0,
+        "evidence_exact": 1.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "evidence_f1": 1.0,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 1554,
+        "total_output_tokens": 1757,
+        "generation_seconds": 65.66156554899953,
+        "truncated": 0,
+        "human_reviewed": false
+      },
+      {
+        "question_id": "3b5226a667c8243b4a42",
+        "example_id": "3b5226a667c8243b4a42__random_2_middle",
+        "variant_id": "random_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "random",
+        "gold_position": "middle",
+        "domain": "commerce_manufacturing",
+        "answer_type": "image_plus_text_as_answer",
+        "question_type": "factual_retrieval",
+        "gold_pages": 2,
+        "source_document_ids": [
+          "commerce_manufacturing/0240392"
+        ],
+        "source_document_keys": [
+          "0240392"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.0,
+        "evidence_exact": 1.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "evidence_f1": 1.0,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 719,
+        "total_output_tokens": 883,
+        "generation_seconds": 34.050131298999986,
+        "truncated": 0,
+        "human_reviewed": false
+      },
+      {
+        "question_id": "3b5226a667c8243b4a42",
+        "example_id": "3b5226a667c8243b4a42__nearby_2_middle",
+        "variant_id": "nearby_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "nearby",
+        "gold_position": "middle",
+        "domain": "commerce_manufacturing",
+        "answer_type": "image_plus_text_as_answer",
+        "question_type": "factual_retrieval",
+        "gold_pages": 2,
+        "source_document_ids": [
+          "commerce_manufacturing/0240392"
+        ],
+        "source_document_keys": [
+          "0240392"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.0,
+        "evidence_exact": 0.0,
+        "evidence_precision": 0.5,
+        "evidence_recall": 1.0,
+        "evidence_f1": 0.6666666666666666,
+        "distractor_cited": 1.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 413,
+        "total_output_tokens": 554,
+        "generation_seconds": 21.15423214800012,
+        "truncated": 0,
+        "human_reviewed": false
+      }
+    ],
+    [
+      {
+        "question_id": "5e00cd781180221a99f4",
+        "example_id": "5e00cd781180221a99f4__clean",
+        "variant_id": "clean",
+        "num_distractors": 0,
+        "distractor_type": "clean",
+        "gold_position": "gold_only",
+        "domain": "commerce_manufacturing",
+        "answer_type": "image_only",
+        "question_type": "factual_retrieval",
+        "gold_pages": 1,
+        "source_document_ids": [
+          "commerce_manufacturing/1927393"
+        ],
+        "source_document_keys": [
+          "1927393"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.6,
+        "evidence_exact": 1.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "evidence_f1": 1.0,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 3951,
+        "total_output_tokens": 4160,
+        "generation_seconds": 153.4146053479999,
+        "truncated": 0,
+        "human_reviewed": false
+      },
+      {
+        "question_id": "5e00cd781180221a99f4",
+        "example_id": "5e00cd781180221a99f4__random_2_middle",
+        "variant_id": "random_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "random",
+        "gold_position": "middle",
+        "domain": "commerce_manufacturing",
+        "answer_type": "image_only",
+        "question_type": "factual_retrieval",
+        "gold_pages": 1,
+        "source_document_ids": [
+          "commerce_manufacturing/1927393"
+        ],
+        "source_document_keys": [
+          "1927393"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.6,
+        "evidence_exact": 1.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "evidence_f1": 1.0,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 205,
+        "total_output_tokens": 356,
+        "generation_seconds": 13.554666139999426,
+        "truncated": 0,
+        "human_reviewed": false
+      },
+      {
+        "question_id": "5e00cd781180221a99f4",
+        "example_id": "5e00cd781180221a99f4__nearby_2_middle",
+        "variant_id": "nearby_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "nearby",
+        "gold_position": "middle",
+        "domain": "commerce_manufacturing",
+        "answer_type": "image_only",
+        "question_type": "factual_retrieval",
+        "gold_pages": 1,
+        "source_document_ids": [
+          "commerce_manufacturing/1927393"
+        ],
+        "source_document_keys": [
+          "1927393"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.4,
+        "evidence_exact": 1.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "evidence_f1": 1.0,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 303,
+        "total_output_tokens": 446,
+        "generation_seconds": 16.85830876199998,
+        "truncated": 0,
+        "human_reviewed": false
+      }
+    ],
+    [
+      {
+        "question_id": "2318231386411cd71ca7",
+        "example_id": "2318231386411cd71ca7__clean",
+        "variant_id": "clean",
+        "num_distractors": 0,
+        "distractor_type": "clean",
+        "gold_position": "gold_only",
+        "domain": "construction",
+        "answer_type": "table_required",
+        "question_type": "causal_reasoning",
+        "gold_pages": 1,
+        "source_document_ids": [
+          "construction/4173881"
+        ],
+        "source_document_keys": [
+          "4173881"
+        ],
+        "correctness": 1.0,
+        "completeness": 1.0,
+        "evidence_exact": 1.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "evidence_f1": 1.0,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 313,
+        "total_output_tokens": 437,
+        "generation_seconds": 16.516393803000028,
+        "truncated": 0,
+        "human_reviewed": false
+      },
+      {
+        "question_id": "2318231386411cd71ca7",
+        "example_id": "2318231386411cd71ca7__random_2_middle",
+        "variant_id": "random_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "random",
+        "gold_position": "middle",
+        "domain": "construction",
+        "answer_type": "table_required",
+        "question_type": "causal_reasoning",
+        "gold_pages": 1,
+        "source_document_ids": [
+          "construction/4173881"
+        ],
+        "source_document_keys": [
+          "4173881"
+        ],
+        "correctness": 1.0,
+        "completeness": 1.0,
+        "evidence_exact": 1.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "evidence_f1": 1.0,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 435,
+        "total_output_tokens": 554,
+        "generation_seconds": 20.941201391000504,
+        "truncated": 0,
+        "human_reviewed": false
+      },
+      {
+        "question_id": "2318231386411cd71ca7",
+        "example_id": "2318231386411cd71ca7__nearby_2_middle",
+        "variant_id": "nearby_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "nearby",
+        "gold_position": "middle",
+        "domain": "construction",
+        "answer_type": "table_required",
+        "question_type": "causal_reasoning",
+        "gold_pages": 1,
+        "source_document_ids": [
+          "construction/4173881"
+        ],
+        "source_document_keys": [
+          "4173881"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.0,
+        "evidence_exact": 0.0,
+        "evidence_precision": 0.5,
+        "evidence_recall": 1.0,
+        "evidence_f1": 0.6666666666666666,
+        "distractor_cited": 1.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 232,
+        "total_output_tokens": 344,
+        "generation_seconds": 13.48445381700003,
+        "truncated": 0,
+        "human_reviewed": false
+      }
+    ],
+    [
+      {
+        "question_id": "77534240e30139947d9b",
+        "example_id": "77534240e30139947d9b__clean",
+        "variant_id": "clean",
+        "num_distractors": 0,
+        "distractor_type": "clean",
+        "gold_position": "gold_only",
+        "domain": "construction",
+        "answer_type": "image_plus_text_as_answer",
+        "question_type": "comparison",
+        "gold_pages": 2,
+        "source_document_ids": [
+          "construction/3993781"
+        ],
+        "source_document_keys": [
+          "3993781"
+        ],
+        "correctness": 1.0,
+        "completeness": 1.0,
+        "evidence_exact": 0.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 0.5,
+        "evidence_f1": 0.6666666666666666,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 404,
+        "total_output_tokens": 489,
+        "generation_seconds": 18.311494859999584,
+        "truncated": 0,
+        "human_reviewed": true
+      },
+      {
+        "question_id": "77534240e30139947d9b",
+        "example_id": "77534240e30139947d9b__random_2_middle",
+        "variant_id": "random_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "random",
+        "gold_position": "middle",
+        "domain": "construction",
+        "answer_type": "image_plus_text_as_answer",
+        "question_type": "comparison",
+        "gold_pages": 2,
+        "source_document_ids": [
+          "construction/3993781"
+        ],
+        "source_document_keys": [
+          "3993781"
+        ],
+        "correctness": 1.0,
+        "completeness": 1.0,
+        "evidence_exact": 1.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "evidence_f1": 1.0,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 313,
+        "total_output_tokens": 429,
+        "generation_seconds": 16.49228575899997,
+        "truncated": 0,
+        "human_reviewed": true
+      },
+      {
+        "question_id": "77534240e30139947d9b",
+        "example_id": "77534240e30139947d9b__nearby_2_middle",
+        "variant_id": "nearby_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "nearby",
+        "gold_position": "middle",
+        "domain": "construction",
+        "answer_type": "image_plus_text_as_answer",
+        "question_type": "comparison",
+        "gold_pages": 2,
+        "source_document_ids": [
+          "construction/3993781"
+        ],
+        "source_document_keys": [
+          "3993781"
+        ],
+        "correctness": 1.0,
+        "completeness": 1.0,
+        "evidence_exact": 0.0,
+        "evidence_precision": 0.6666666666666666,
+        "evidence_recall": 1.0,
+        "evidence_f1": 0.8,
+        "distractor_cited": 1.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 403,
+        "total_output_tokens": 553,
+        "generation_seconds": 20.882333878999816,
+        "truncated": 0,
+        "human_reviewed": true
+      }
+    ],
+    [
+      {
+        "question_id": "4b1a39ccc3ebc24e784c",
+        "example_id": "4b1a39ccc3ebc24e784c__clean",
+        "variant_id": "clean",
+        "num_distractors": 0,
+        "distractor_type": "clean",
+        "gold_position": "gold_only",
+        "domain": "crm",
+        "answer_type": "text_only",
+        "question_type": "summarization",
+        "gold_pages": 7,
+        "source_document_ids": [
+          "crm/6736415"
+        ],
+        "source_document_keys": [
+          "6736415"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.75,
+        "evidence_exact": 1.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "evidence_f1": 1.0,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 345,
+        "total_output_tokens": 539,
+        "generation_seconds": 21.506798209000408,
+        "truncated": 0,
+        "human_reviewed": false
+      },
+      {
+        "question_id": "4b1a39ccc3ebc24e784c",
+        "example_id": "4b1a39ccc3ebc24e784c__random_2_middle",
+        "variant_id": "random_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "random",
+        "gold_position": "middle",
+        "domain": "crm",
+        "answer_type": "text_only",
+        "question_type": "summarization",
+        "gold_pages": 7,
+        "source_document_ids": [
+          "crm/6736415"
+        ],
+        "source_document_keys": [
+          "6736415"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.75,
+        "evidence_exact": 0.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 0.2857142857142857,
+        "evidence_f1": 0.4444444444444445,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 275,
+        "total_output_tokens": 381,
+        "generation_seconds": 15.607585630999893,
+        "truncated": 0,
+        "human_reviewed": false
+      },
+      {
+        "question_id": "4b1a39ccc3ebc24e784c",
+        "example_id": "4b1a39ccc3ebc24e784c__nearby_2_middle",
+        "variant_id": "nearby_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "nearby",
+        "gold_position": "middle",
+        "domain": "crm",
+        "answer_type": "text_only",
+        "question_type": "summarization",
+        "gold_pages": 7,
+        "source_document_ids": [
+          "crm/6736415"
+        ],
+        "source_document_keys": [
+          "6736415"
+        ],
+        "correctness": 1.0,
+        "completeness": 1.0,
+        "evidence_exact": 0.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 0.2857142857142857,
+        "evidence_f1": 0.4444444444444445,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 271,
+        "total_output_tokens": 400,
+        "generation_seconds": 16.504747482999846,
+        "truncated": 0,
+        "human_reviewed": false
+      }
+    ],
+    [
+      {
+        "question_id": "7bad567526ea5e9b847f",
+        "example_id": "7bad567526ea5e9b847f__clean",
+        "variant_id": "clean",
+        "num_distractors": 0,
+        "distractor_type": "clean",
+        "gold_position": "gold_only",
+        "domain": "crm",
+        "answer_type": "table_required",
+        "question_type": "summarization",
+        "gold_pages": 2,
+        "source_document_ids": [
+          "crm/5963931"
+        ],
+        "source_document_keys": [
+          "5963931"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.7,
+        "evidence_exact": 0.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 0.5,
+        "evidence_f1": 0.6666666666666666,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 354,
+        "total_output_tokens": 487,
+        "generation_seconds": 18.254947454999638,
+        "truncated": 0,
+        "human_reviewed": false
+      },
+      {
+        "question_id": "7bad567526ea5e9b847f",
+        "example_id": "7bad567526ea5e9b847f__random_2_middle",
+        "variant_id": "random_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "random",
+        "gold_position": "middle",
+        "domain": "crm",
+        "answer_type": "table_required",
+        "question_type": "summarization",
+        "gold_pages": 2,
+        "source_document_ids": [
+          "crm/5963931"
+        ],
+        "source_document_keys": [
+          "5963931"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.7,
+        "evidence_exact": 1.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "evidence_f1": 1.0,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 322,
+        "total_output_tokens": 475,
+        "generation_seconds": 18.142332917000203,
+        "truncated": 0,
+        "human_reviewed": false
+      },
+      {
+        "question_id": "7bad567526ea5e9b847f",
+        "example_id": "7bad567526ea5e9b847f__nearby_2_middle",
+        "variant_id": "nearby_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "nearby",
+        "gold_position": "middle",
+        "domain": "crm",
+        "answer_type": "table_required",
+        "question_type": "summarization",
+        "gold_pages": 2,
+        "source_document_ids": [
+          "crm/5963931"
+        ],
+        "source_document_keys": [
+          "5963931"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.4,
+        "evidence_exact": 0.0,
+        "evidence_precision": 0.5,
+        "evidence_recall": 0.5,
+        "evidence_f1": 0.5,
+        "distractor_cited": 1.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 601,
+        "total_output_tokens": 751,
+        "generation_seconds": 28.126391189999595,
+        "truncated": 0,
+        "human_reviewed": false
+      }
+    ],
+    [
+      {
+        "question_id": "86ae64d2d5fa38f7cdac",
+        "example_id": "86ae64d2d5fa38f7cdac__clean",
+        "variant_id": "clean",
+        "num_distractors": 0,
+        "distractor_type": "clean",
+        "gold_position": "gold_only",
+        "domain": "education",
+        "answer_type": "image_only",
+        "question_type": "comparison",
+        "gold_pages": 1,
+        "source_document_ids": [
+          "education/4413512"
+        ],
+        "source_document_keys": [
+          "4413512"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.5,
+        "evidence_exact": 1.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "evidence_f1": 1.0,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 167,
+        "total_output_tokens": 261,
+        "generation_seconds": 9.79627144799997,
+        "truncated": 0,
+        "human_reviewed": false
+      },
+      {
+        "question_id": "86ae64d2d5fa38f7cdac",
+        "example_id": "86ae64d2d5fa38f7cdac__random_2_middle",
+        "variant_id": "random_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "random",
+        "gold_position": "middle",
+        "domain": "education",
+        "answer_type": "image_only",
+        "question_type": "comparison",
+        "gold_pages": 1,
+        "source_document_ids": [
+          "education/4413512"
+        ],
+        "source_document_keys": [
+          "4413512"
+        ],
+        "correctness": 1.0,
+        "completeness": 1.0,
+        "evidence_exact": 0.0,
+        "evidence_precision": 0.0,
+        "evidence_recall": 0.0,
+        "evidence_f1": 0.0,
+        "distractor_cited": 1.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 96,
+        "total_output_tokens": 168,
+        "generation_seconds": 6.913281375000224,
+        "truncated": 0,
+        "human_reviewed": false
+      },
+      {
+        "question_id": "86ae64d2d5fa38f7cdac",
+        "example_id": "86ae64d2d5fa38f7cdac__nearby_2_middle",
+        "variant_id": "nearby_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "nearby",
+        "gold_position": "middle",
+        "domain": "education",
+        "answer_type": "image_only",
+        "question_type": "comparison",
+        "gold_pages": 1,
+        "source_document_ids": [
+          "education/4413512"
+        ],
+        "source_document_keys": [
+          "4413512"
+        ],
+        "correctness": 1.0,
+        "completeness": 1.0,
+        "evidence_exact": 0.0,
+        "evidence_precision": 0.5,
+        "evidence_recall": 1.0,
+        "evidence_f1": 0.6666666666666666,
+        "distractor_cited": 1.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 98,
+        "total_output_tokens": 182,
+        "generation_seconds": 7.218171140999402,
+        "truncated": 0,
+        "human_reviewed": false
+      }
+    ],
+    [
+      {
+        "question_id": "c68ff577bfbc1f0601eb",
+        "example_id": "c68ff577bfbc1f0601eb__clean",
+        "variant_id": "clean",
+        "num_distractors": 0,
+        "distractor_type": "clean",
+        "gold_position": "gold_only",
+        "domain": "education",
+        "answer_type": "text_only",
+        "question_type": "factual_retrieval",
+        "gold_pages": 4,
+        "source_document_ids": [
+          "education/6551602"
+        ],
+        "source_document_keys": [
+          "6551602"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.0,
+        "evidence_exact": 0.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 0.5,
+        "evidence_f1": 0.6666666666666666,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 1985,
+        "total_output_tokens": 2097,
+        "generation_seconds": 77.72989749699991,
+        "truncated": 0,
+        "human_reviewed": false
+      },
+      {
+        "question_id": "c68ff577bfbc1f0601eb",
+        "example_id": "c68ff577bfbc1f0601eb__random_2_middle",
+        "variant_id": "random_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "random",
+        "gold_position": "middle",
+        "domain": "education",
+        "answer_type": "text_only",
+        "question_type": "factual_retrieval",
+        "gold_pages": 4,
+        "source_document_ids": [
+          "education/6551602"
+        ],
+        "source_document_keys": [
+          "6551602"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.3333333333333333,
+        "evidence_exact": 0.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 0.75,
+        "evidence_f1": 0.8571428571428571,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 1031,
+        "total_output_tokens": 1145,
+        "generation_seconds": 43.07518062500003,
+        "truncated": 0,
+        "human_reviewed": false
+      },
+      {
+        "question_id": "c68ff577bfbc1f0601eb",
+        "example_id": "c68ff577bfbc1f0601eb__nearby_2_middle",
+        "variant_id": "nearby_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "nearby",
+        "gold_position": "middle",
+        "domain": "education",
+        "answer_type": "text_only",
+        "question_type": "factual_retrieval",
+        "gold_pages": 4,
+        "source_document_ids": [
+          "education/6551602"
+        ],
+        "source_document_keys": [
+          "6551602"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.0,
+        "evidence_exact": 0.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 0.5,
+        "evidence_f1": 0.6666666666666666,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 1215,
+        "total_output_tokens": 1343,
+        "generation_seconds": 50.56848306899974,
+        "truncated": 0,
+        "human_reviewed": false
+      }
+    ],
+    [
+      {
+        "question_id": "7ea9f29839df87e8fc2b",
+        "example_id": "7ea9f29839df87e8fc2b__clean",
+        "variant_id": "clean",
+        "num_distractors": 0,
+        "distractor_type": "clean",
+        "gold_position": "gold_only",
+        "domain": "energy",
+        "answer_type": "image_only",
+        "question_type": "factual_retrieval",
+        "gold_pages": 1,
+        "source_document_ids": [
+          "energy/6865334"
+        ],
+        "source_document_keys": [
+          "6865334"
+        ],
+        "correctness": 1.0,
+        "completeness": 1.0,
+        "evidence_exact": 1.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "evidence_f1": 1.0,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 350,
+        "total_output_tokens": 444,
+        "generation_seconds": 16.541892983999787,
+        "truncated": 0,
+        "human_reviewed": true
+      },
+      {
+        "question_id": "7ea9f29839df87e8fc2b",
+        "example_id": "7ea9f29839df87e8fc2b__random_2_middle",
+        "variant_id": "random_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "random",
+        "gold_position": "middle",
+        "domain": "energy",
+        "answer_type": "image_only",
+        "question_type": "factual_retrieval",
+        "gold_pages": 1,
+        "source_document_ids": [
+          "energy/6865334"
+        ],
+        "source_document_keys": [
+          "6865334"
+        ],
+        "correctness": 1.0,
+        "completeness": 1.0,
+        "evidence_exact": 1.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "evidence_f1": 1.0,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 330,
+        "total_output_tokens": 440,
+        "generation_seconds": 16.721975740000744,
+        "truncated": 0,
+        "human_reviewed": false
+      },
+      {
+        "question_id": "7ea9f29839df87e8fc2b",
+        "example_id": "7ea9f29839df87e8fc2b__nearby_2_middle",
+        "variant_id": "nearby_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "nearby",
+        "gold_position": "middle",
+        "domain": "energy",
+        "answer_type": "image_only",
+        "question_type": "factual_retrieval",
+        "gold_pages": 1,
+        "source_document_ids": [
+          "energy/6865334"
+        ],
+        "source_document_keys": [
+          "6865334"
+        ],
+        "correctness": 1.0,
+        "completeness": 1.0,
+        "evidence_exact": 1.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "evidence_f1": 1.0,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 212,
+        "total_output_tokens": 292,
+        "generation_seconds": 11.319087742000193,
+        "truncated": 0,
+        "human_reviewed": true
+      }
+    ],
+    [
+      {
+        "question_id": "b7ef1d20103d944d596c",
+        "example_id": "b7ef1d20103d944d596c__clean",
+        "variant_id": "clean",
+        "num_distractors": 0,
+        "distractor_type": "clean",
+        "gold_position": "gold_only",
+        "domain": "energy",
+        "answer_type": "image_plus_text_as_answer",
+        "question_type": "factual_retrieval",
+        "gold_pages": 1,
+        "source_document_ids": [
+          "energy/1803053"
+        ],
+        "source_document_keys": [
+          "1803053"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.0,
+        "evidence_exact": 1.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "evidence_f1": 1.0,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 169,
+        "total_output_tokens": 203,
+        "generation_seconds": 7.637385499000629,
+        "truncated": 0,
+        "human_reviewed": false
+      },
+      {
+        "question_id": "b7ef1d20103d944d596c",
+        "example_id": "b7ef1d20103d944d596c__random_2_middle",
+        "variant_id": "random_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "random",
+        "gold_position": "middle",
+        "domain": "energy",
+        "answer_type": "image_plus_text_as_answer",
+        "question_type": "factual_retrieval",
+        "gold_pages": 1,
+        "source_document_ids": [
+          "energy/1803053"
+        ],
+        "source_document_keys": [
+          "1803053"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.5,
+        "evidence_exact": 1.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "evidence_f1": 1.0,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 120,
+        "total_output_tokens": 153,
+        "generation_seconds": 6.379465670999707,
+        "truncated": 0,
+        "human_reviewed": false
+      },
+      {
+        "question_id": "b7ef1d20103d944d596c",
+        "example_id": "b7ef1d20103d944d596c__nearby_2_middle",
+        "variant_id": "nearby_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "nearby",
+        "gold_position": "middle",
+        "domain": "energy",
+        "answer_type": "image_plus_text_as_answer",
+        "question_type": "factual_retrieval",
+        "gold_pages": 1,
+        "source_document_ids": [
+          "energy/1803053"
+        ],
+        "source_document_keys": [
+          "1803053"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.5,
+        "evidence_exact": 1.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "evidence_f1": 1.0,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 176,
+        "total_output_tokens": 210,
+        "generation_seconds": 8.516770014999565,
+        "truncated": 0,
+        "human_reviewed": false
+      }
+    ],
+    [
+      {
+        "question_id": "044b30eb11e39ddb101e",
+        "example_id": "044b30eb11e39ddb101e__clean",
+        "variant_id": "clean",
+        "num_distractors": 0,
+        "distractor_type": "clean",
+        "gold_position": "gold_only",
+        "domain": "finance",
+        "answer_type": "table_required",
+        "question_type": "causal_reasoning",
+        "gold_pages": 2,
+        "source_document_ids": [
+          "finance/1125177"
+        ],
+        "source_document_keys": [
+          "1125177"
+        ],
+        "correctness": 1.0,
+        "completeness": 1.0,
+        "evidence_exact": 0.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 0.5,
+        "evidence_f1": 0.6666666666666666,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 321,
+        "total_output_tokens": 401,
+        "generation_seconds": 15.185021820999282,
+        "truncated": 0,
+        "human_reviewed": false
+      },
+      {
+        "question_id": "044b30eb11e39ddb101e",
+        "example_id": "044b30eb11e39ddb101e__random_2_middle",
+        "variant_id": "random_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "random",
+        "gold_position": "middle",
+        "domain": "finance",
+        "answer_type": "table_required",
+        "question_type": "causal_reasoning",
+        "gold_pages": 2,
+        "source_document_ids": [
+          "finance/1125177"
+        ],
+        "source_document_keys": [
+          "1125177"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.6666666666666666,
+        "evidence_exact": 0.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 0.5,
+        "evidence_f1": 0.6666666666666666,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 278,
+        "total_output_tokens": 359,
+        "generation_seconds": 14.387101670000447,
+        "truncated": 0,
+        "human_reviewed": false
+      },
+      {
+        "question_id": "044b30eb11e39ddb101e",
+        "example_id": "044b30eb11e39ddb101e__nearby_2_middle",
+        "variant_id": "nearby_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "nearby",
+        "gold_position": "middle",
+        "domain": "finance",
+        "answer_type": "table_required",
+        "question_type": "causal_reasoning",
+        "gold_pages": 2,
+        "source_document_ids": [
+          "finance/1125177"
+        ],
+        "source_document_keys": [
+          "1125177"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.6666666666666666,
+        "evidence_exact": 0.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 0.5,
+        "evidence_f1": 0.6666666666666666,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 281,
+        "total_output_tokens": 361,
+        "generation_seconds": 14.413288435999675,
+        "truncated": 0,
+        "human_reviewed": false
+      }
+    ],
+    [
+      {
+        "question_id": "110011d557b01ac1675f",
+        "example_id": "110011d557b01ac1675f__clean",
+        "variant_id": "clean",
+        "num_distractors": 0,
+        "distractor_type": "clean",
+        "gold_position": "gold_only",
+        "domain": "finance",
+        "answer_type": "image_plus_text_as_answer",
+        "question_type": "temporal_comparison",
+        "gold_pages": 2,
+        "source_document_ids": [
+          "finance/0184489"
+        ],
+        "source_document_keys": [
+          "0184489"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.0,
+        "evidence_exact": 1.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "evidence_f1": 1.0,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 497,
+        "total_output_tokens": 615,
+        "generation_seconds": 23.208071420000124,
+        "truncated": 0,
+        "human_reviewed": false
+      },
+      {
+        "question_id": "110011d557b01ac1675f",
+        "example_id": "110011d557b01ac1675f__random_2_middle",
+        "variant_id": "random_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "random",
+        "gold_position": "middle",
+        "domain": "finance",
+        "answer_type": "image_plus_text_as_answer",
+        "question_type": "temporal_comparison",
+        "gold_pages": 2,
+        "source_document_ids": [
+          "finance/0184489"
+        ],
+        "source_document_keys": [
+          "0184489"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.0,
+        "evidence_exact": 1.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "evidence_f1": 1.0,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 374,
+        "total_output_tokens": 508,
+        "generation_seconds": 20.048765886000183,
+        "truncated": 0,
+        "human_reviewed": false
+      },
+      {
+        "question_id": "110011d557b01ac1675f",
+        "example_id": "110011d557b01ac1675f__nearby_2_middle",
+        "variant_id": "nearby_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "nearby",
+        "gold_position": "middle",
+        "domain": "finance",
+        "answer_type": "image_plus_text_as_answer",
+        "question_type": "temporal_comparison",
+        "gold_pages": 2,
+        "source_document_ids": [
+          "finance/0184489"
+        ],
+        "source_document_keys": [
+          "0184489"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.0,
+        "evidence_exact": 0.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 0.5,
+        "evidence_f1": 0.6666666666666666,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 474,
+        "total_output_tokens": 579,
+        "generation_seconds": 21.957349374999467,
+        "truncated": 0,
+        "human_reviewed": false
+      }
+    ],
+    [
+      {
+        "question_id": "08417202a6948e0520d9",
+        "example_id": "08417202a6948e0520d9__clean",
+        "variant_id": "clean",
+        "num_distractors": 0,
+        "distractor_type": "clean",
+        "gold_position": "gold_only",
+        "domain": "healthcare",
+        "answer_type": "text_only",
+        "question_type": "factual_retrieval",
+        "gold_pages": 2,
+        "source_document_ids": [
+          "healthcare/6880463"
+        ],
+        "source_document_keys": [
+          "6880463"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.3333333333333333,
+        "evidence_exact": 1.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "evidence_f1": 1.0,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 678,
+        "total_output_tokens": 824,
+        "generation_seconds": 31.354875515000458,
+        "truncated": 0,
+        "human_reviewed": false
+      },
+      {
+        "question_id": "08417202a6948e0520d9",
+        "example_id": "08417202a6948e0520d9__random_2_middle",
+        "variant_id": "random_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "random",
+        "gold_position": "middle",
+        "domain": "healthcare",
+        "answer_type": "text_only",
+        "question_type": "factual_retrieval",
+        "gold_pages": 2,
+        "source_document_ids": [
+          "healthcare/6880463"
+        ],
+        "source_document_keys": [
+          "6880463"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.3333333333333333,
+        "evidence_exact": 1.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "evidence_f1": 1.0,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 631,
+        "total_output_tokens": 755,
+        "generation_seconds": 29.235094511999705,
+        "truncated": 0,
+        "human_reviewed": false
+      },
+      {
+        "question_id": "08417202a6948e0520d9",
+        "example_id": "08417202a6948e0520d9__nearby_2_middle",
+        "variant_id": "nearby_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "nearby",
+        "gold_position": "middle",
+        "domain": "healthcare",
+        "answer_type": "text_only",
+        "question_type": "factual_retrieval",
+        "gold_pages": 2,
+        "source_document_ids": [
+          "healthcare/6880463"
+        ],
+        "source_document_keys": [
+          "6880463"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.3333333333333333,
+        "evidence_exact": 0.0,
+        "evidence_precision": 0.5,
+        "evidence_recall": 1.0,
+        "evidence_f1": 0.6666666666666666,
+        "distractor_cited": 1.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 415,
+        "total_output_tokens": 562,
+        "generation_seconds": 22.051241868000034,
+        "truncated": 0,
+        "human_reviewed": false
+      }
+    ],
+    [
+      {
+        "question_id": "dae626743a58c74362fe",
+        "example_id": "dae626743a58c74362fe__clean",
+        "variant_id": "clean",
+        "num_distractors": 0,
+        "distractor_type": "clean",
+        "gold_position": "gold_only",
+        "domain": "healthcare",
+        "answer_type": "table_required",
+        "question_type": "comparison",
+        "gold_pages": 2,
+        "source_document_ids": [
+          "healthcare/4476277"
+        ],
+        "source_document_keys": [
+          "4476277"
+        ],
+        "correctness": 1.0,
+        "completeness": 1.0,
+        "evidence_exact": 1.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "evidence_f1": 1.0,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 232,
+        "total_output_tokens": 326,
+        "generation_seconds": 12.377685235000172,
+        "truncated": 0,
+        "human_reviewed": false
+      },
+      {
+        "question_id": "dae626743a58c74362fe",
+        "example_id": "dae626743a58c74362fe__random_2_middle",
+        "variant_id": "random_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "random",
+        "gold_position": "middle",
+        "domain": "healthcare",
+        "answer_type": "table_required",
+        "question_type": "comparison",
+        "gold_pages": 2,
+        "source_document_ids": [
+          "healthcare/4476277"
+        ],
+        "source_document_keys": [
+          "4476277"
+        ],
+        "correctness": 1.0,
+        "completeness": 1.0,
+        "evidence_exact": 1.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "evidence_f1": 1.0,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 313,
+        "total_output_tokens": 403,
+        "generation_seconds": 15.59323029799998,
+        "truncated": 0,
+        "human_reviewed": false
+      },
+      {
+        "question_id": "dae626743a58c74362fe",
+        "example_id": "dae626743a58c74362fe__nearby_2_middle",
+        "variant_id": "nearby_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "nearby",
+        "gold_position": "middle",
+        "domain": "healthcare",
+        "answer_type": "table_required",
+        "question_type": "comparison",
+        "gold_pages": 2,
+        "source_document_ids": [
+          "healthcare/4476277"
+        ],
+        "source_document_keys": [
+          "4476277"
+        ],
+        "correctness": 1.0,
+        "completeness": 1.0,
+        "evidence_exact": 1.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "evidence_f1": 1.0,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 426,
+        "total_output_tokens": 523,
+        "generation_seconds": 20.368491985999754,
+        "truncated": 0,
+        "human_reviewed": false
+      }
+    ],
+    [
+      {
+        "question_id": "52b844475137b2810351",
+        "example_id": "52b844475137b2810351__clean",
+        "variant_id": "clean",
+        "num_distractors": 0,
+        "distractor_type": "clean",
+        "gold_position": "gold_only",
+        "domain": "legal",
+        "answer_type": "image_only",
+        "question_type": "factual_retrieval",
+        "gold_pages": 1,
+        "source_document_ids": [
+          "legal/3276234"
+        ],
+        "source_document_keys": [
+          "3276234"
+        ],
+        "correctness": 1.0,
+        "completeness": 1.0,
+        "evidence_exact": 1.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "evidence_f1": 1.0,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 95,
+        "total_output_tokens": 176,
+        "generation_seconds": 6.827964755000721,
+        "truncated": 0,
+        "human_reviewed": false
+      },
+      {
+        "question_id": "52b844475137b2810351",
+        "example_id": "52b844475137b2810351__random_2_middle",
+        "variant_id": "random_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "random",
+        "gold_position": "middle",
+        "domain": "legal",
+        "answer_type": "image_only",
+        "question_type": "factual_retrieval",
+        "gold_pages": 1,
+        "source_document_ids": [
+          "legal/3276234"
+        ],
+        "source_document_keys": [
+          "3276234"
+        ],
+        "correctness": 1.0,
+        "completeness": 1.0,
+        "evidence_exact": 1.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "evidence_f1": 1.0,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 91,
+        "total_output_tokens": 160,
+        "generation_seconds": 6.622796982000182,
+        "truncated": 0,
+        "human_reviewed": false
+      },
+      {
+        "question_id": "52b844475137b2810351",
+        "example_id": "52b844475137b2810351__nearby_2_middle",
+        "variant_id": "nearby_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "nearby",
+        "gold_position": "middle",
+        "domain": "legal",
+        "answer_type": "image_only",
+        "question_type": "factual_retrieval",
+        "gold_pages": 1,
+        "source_document_ids": [
+          "legal/3276234"
+        ],
+        "source_document_keys": [
+          "3276234"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.0,
+        "evidence_exact": 1.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "evidence_f1": 1.0,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 194,
+        "total_output_tokens": 270,
+        "generation_seconds": 10.800203691000206,
+        "truncated": 0,
+        "human_reviewed": false
+      }
+    ],
+    [
+      {
+        "question_id": "765aa03cdd38de28e132",
+        "example_id": "765aa03cdd38de28e132__clean",
+        "variant_id": "clean",
+        "num_distractors": 0,
+        "distractor_type": "clean",
+        "gold_position": "gold_only",
+        "domain": "legal",
+        "answer_type": "text_only",
+        "question_type": "causal_reasoning",
+        "gold_pages": 4,
+        "source_document_ids": [
+          "legal/0880601"
+        ],
+        "source_document_keys": [
+          "0880601"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.3333333333333333,
+        "evidence_exact": 0.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 0.5,
+        "evidence_f1": 0.6666666666666666,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 534,
+        "total_output_tokens": 640,
+        "generation_seconds": 24.865081672000088,
+        "truncated": 0,
+        "human_reviewed": true
+      },
+      {
+        "question_id": "765aa03cdd38de28e132",
+        "example_id": "765aa03cdd38de28e132__random_2_middle",
+        "variant_id": "random_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "random",
+        "gold_position": "middle",
+        "domain": "legal",
+        "answer_type": "text_only",
+        "question_type": "causal_reasoning",
+        "gold_pages": 4,
+        "source_document_ids": [
+          "legal/0880601"
+        ],
+        "source_document_keys": [
+          "0880601"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.5,
+        "evidence_exact": 0.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 0.75,
+        "evidence_f1": 0.8571428571428571,
+        "distractor_cited": 0.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 705,
+        "total_output_tokens": 862,
+        "generation_seconds": 33.696296423000604,
+        "truncated": 0,
+        "human_reviewed": false
+      },
+      {
+        "question_id": "765aa03cdd38de28e132",
+        "example_id": "765aa03cdd38de28e132__nearby_2_middle",
+        "variant_id": "nearby_2_middle",
+        "num_distractors": 2,
+        "distractor_type": "nearby",
+        "gold_position": "middle",
+        "domain": "legal",
+        "answer_type": "text_only",
+        "question_type": "causal_reasoning",
+        "gold_pages": 4,
+        "source_document_ids": [
+          "legal/0880601"
+        ],
+        "source_document_keys": [
+          "0880601"
+        ],
+        "correctness": 0.0,
+        "completeness": 0.6666666666666666,
+        "evidence_exact": 0.0,
+        "evidence_precision": 0.6666666666666666,
+        "evidence_recall": 1.0,
+        "evidence_f1": 0.8,
+        "distractor_cited": 1.0,
+        "invalid_cited": 0.0,
+        "reasoning_tokens": 883,
+        "total_output_tokens": 1093,
+        "generation_seconds": 42.63512519300002,
+        "truncated": 0,
+        "human_reviewed": true
+      }
+    ]
+  ]
+}

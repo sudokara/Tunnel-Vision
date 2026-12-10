@@ -1,5 +1,9 @@
 # Midpoint experiment artifacts
 
+The newer [clean-SFT validation plots](clean8b_v1/README.md) are in
+`midreport/clean8b_v1/`, including the applied human adjudications. The figures
+below describe the earlier frozen-model prompt comparison.
+
 Generated from `results/delta_a100_interactive_timing80` (standard) and
 `results/delta_a100_idis_r1` (literal Idis guidance). The 8-question timing run is
 not pooled with the baseline. No inference, judging, or source-result edits occur.

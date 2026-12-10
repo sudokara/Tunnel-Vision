@@ -1,0 +1,16 @@
+{
+  "source": "User-supplied DPO results screenshot, 2026-12-02. Scores and intervals transcribed as reported percentages, stored here as fractions.",
+  "limitations": "Per-response data, question matching, and interval construction were not supplied. Do not infer paired effects or per-context or reasoning statistics from these aggregates.",
+  "metrics": {
+    "clean": {
+      "correctness": {"mean": 0.406, "ci95": [0.2500, 0.5625]},
+      "completeness": {"mean": 0.604, "ci95": [0.4190, 0.6972]},
+      "evidence_f1": {"mean": 0.952, "ci95": [0.9063, 0.9896]}
+    },
+    "noisy": {
+      "correctness": {"mean": 0.410, "ci95": [0.2461, 0.5352]},
+      "completeness": {"mean": 0.589, "ci95": [0.4585, 0.7165]},
+      "evidence_f1": {"mean": 0.887, "ci95": [0.8651, 0.9066]}
+    }
+  }
+}

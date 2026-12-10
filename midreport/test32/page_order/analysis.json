@@ -1,0 +1,905 @@
+{
+  "questions": 32,
+  "positions": [
+    "beginning",
+    "middle",
+    "end"
+  ],
+  "bootstrap_repetitions": 5000,
+  "bootstrap_seed": 42,
+  "matched_page_order_verified": true,
+  "provenance": {
+    "base8b_v1": {
+      "manifest_hash": "2e0a77c1ebab3c410317bd413133b0e0257c4a45f6d48bd0f2a6a46681f4f43e",
+      "human_labels_hash": "fb8c6362c24c3eaa56ca4d31e290c1a771521604a62ea7711ac7b69a2274d776",
+      "human_adjudicated_responses": 11,
+      "predictions_hash": "683c4cc6317924f6a7cb8a71924c32b7c068150f6451e916bec99d792325992f",
+      "judgments_hash": "66836595d2bcf0f786bfe7d55f6d389f183d3008e27c5ab0d374b8680bb7a63d"
+    },
+    "clean8b_v1": {
+      "manifest_hash": "2e0a77c1ebab3c410317bd413133b0e0257c4a45f6d48bd0f2a6a46681f4f43e",
+      "human_labels_hash": "a1cced7cc873317dbd22868f72e12830d1c9e8384c4c33233e97c3d029500425",
+      "human_adjudicated_responses": 25,
+      "predictions_hash": "df11edcc3268db009b725c045b62c1e892087c01be35d448378a3fd57dcaaa3a",
+      "judgments_hash": "5f3d3c8954630cffa4fcbd77bb5938a1515cde2b67b49f2afd574b58e51f447c"
+    },
+    "distractor8b_v1": {
+      "manifest_hash": "2e0a77c1ebab3c410317bd413133b0e0257c4a45f6d48bd0f2a6a46681f4f43e",
+      "human_labels_hash": "0cc0e142cafc03106615ce83d016df18963fec76e55fabbe9cf7a8b83579ef0b",
+      "human_adjudicated_responses": 24,
+      "predictions_hash": "1cbf3981f5aea72878096557f4079b9bee185e962572ea61f95e9fc7e57b7ed6",
+      "judgments_hash": "a07d336c594a3507acf2b8b5ca941de87bca3a1046d0c8086772cf71d0f4e84d"
+    }
+  },
+  "models": {
+    "base8b_v1": {
+      "random": {
+        "means": {
+          "correctness": [
+            0.375,
+            0.34375,
+            0.4375
+          ],
+          "completeness": [
+            0.5203869047619047,
+            0.4925595238095238,
+            0.5417410714285714
+          ],
+          "evidence_f1": [
+            0.8567708333333334,
+            0.8776041666666666,
+            0.8880208333333334
+          ],
+          "distractor_cited": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "contrasts": {
+          "middle_minus_edges": {
+            "correctness": {
+              "mean": -0.0625,
+              "ci95": [
+                -0.171875,
+                0.015625
+              ],
+              "questions": 32
+            },
+            "completeness": {
+              "mean": -0.03850446428571429,
+              "ci95": [
+                -0.13694196428571428,
+                0.04769345238095238
+              ],
+              "questions": 32
+            },
+            "evidence_f1": {
+              "mean": 0.005208333333333339,
+              "ci95": [
+                -0.026041666666666668,
+                0.03645833333333335
+              ],
+              "questions": 32
+            },
+            "distractor_cited": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "questions": 32
+            }
+          },
+          "last_minus_first": {
+            "correctness": {
+              "mean": 0.0625,
+              "ci95": [
+                0.0,
+                0.15625
+              ],
+              "questions": 32
+            },
+            "completeness": {
+              "mean": 0.021354166666666667,
+              "ci95": [
+                -0.029687500000000002,
+                0.08125
+              ],
+              "questions": 32
+            },
+            "evidence_f1": {
+              "mean": 0.03125,
+              "ci95": [
+                0.0,
+                0.07291666666666667
+              ],
+              "questions": 32
+            },
+            "distractor_cited": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "questions": 32
+            }
+          }
+        },
+        "correctness_changed": {
+          "mean": 0.125,
+          "ci95": [
+            0.03125,
+            0.25
+          ],
+          "questions": 32
+        },
+        "citation_set_changed": {
+          "mean": 0.1875,
+          "ci95": [
+            0.0625,
+            0.3125
+          ],
+          "questions": 32
+        },
+        "correctness_pattern_counts": {
+          "always_correct": 10,
+          "always_wrong": 18,
+          "changes": 4
+        },
+        "citation_rates": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "nearby": {
+        "means": {
+          "correctness": [
+            0.4375,
+            0.40625,
+            0.375
+          ],
+          "completeness": [
+            0.5771577380952381,
+            0.5224702380952381,
+            0.5162202380952381
+          ],
+          "evidence_f1": [
+            0.7679315476190476,
+            0.7369791666666666,
+            0.7473958333333334
+          ],
+          "distractor_cited": [
+            0.34375,
+            0.34375,
+            0.25
+          ]
+        },
+        "contrasts": {
+          "middle_minus_edges": {
+            "correctness": {
+              "mean": 0.0,
+              "ci95": [
+                -0.109375,
+                0.109375
+              ],
+              "questions": 32
+            },
+            "completeness": {
+              "mean": -0.02421875,
+              "ci95": [
+                -0.10338541666666667,
+                0.04973958333333333
+              ],
+              "questions": 32
+            },
+            "evidence_f1": {
+              "mean": -0.0206845238095238,
+              "ci95": [
+                -0.10610119047619046,
+                0.051190476190476196
+              ],
+              "questions": 32
+            },
+            "distractor_cited": {
+              "mean": 0.046875,
+              "ci95": [
+                -0.046875,
+                0.15625
+              ],
+              "questions": 32
+            }
+          },
+          "last_minus_first": {
+            "correctness": {
+              "mean": -0.0625,
+              "ci95": [
+                -0.1875,
+                0.0625
+              ],
+              "questions": 32
+            },
+            "completeness": {
+              "mean": -0.060937500000000006,
+              "ci95": [
+                -0.1546875,
+                0.018229166666666664
+              ],
+              "questions": 32
+            },
+            "evidence_f1": {
+              "mean": -0.02053571428571429,
+              "ci95": [
+                -0.11235119047619048,
+                0.059375
+              ],
+              "questions": 32
+            },
+            "distractor_cited": {
+              "mean": -0.09375,
+              "ci95": [
+                -0.21875,
+                0.0
+              ],
+              "questions": 32
+            }
+          }
+        },
+        "correctness_changed": {
+          "mean": 0.1875,
+          "ci95": [
+            0.0625,
+            0.3125
+          ],
+          "questions": 32
+        },
+        "citation_set_changed": {
+          "mean": 0.375,
+          "ci95": [
+            0.21875,
+            0.5625
+          ],
+          "questions": 32
+        },
+        "correctness_pattern_counts": {
+          "always_correct": 10,
+          "always_wrong": 16,
+          "changes": 6
+        },
+        "citation_rates": [
+          [
+            0.96875,
+            0.25,
+            0.125
+          ],
+          [
+            0.9375,
+            0.1875,
+            0.15625
+          ],
+          [
+            0.96875,
+            0.1875,
+            0.09375
+          ]
+        ]
+      }
+    },
+    "clean8b_v1": {
+      "random": {
+        "means": {
+          "correctness": [
+            0.40625,
+            0.40625,
+            0.40625
+          ],
+          "completeness": [
+            0.5651785714285714,
+            0.5587053571428572,
+            0.5604910714285715
+          ],
+          "evidence_f1": [
+            0.7981770833333334,
+            0.9145833333333333,
+            0.921875
+          ],
+          "distractor_cited": [
+            0.40625,
+            0.21875,
+            0.15625
+          ]
+        },
+        "contrasts": {
+          "middle_minus_edges": {
+            "correctness": {
+              "mean": 0.0,
+              "ci95": [
+                -0.109375,
+                0.109375
+              ],
+              "questions": 32
+            },
+            "completeness": {
+              "mean": -0.004129464285714285,
+              "ci95": [
+                -0.06796875,
+                0.05651041666666667
+              ],
+              "questions": 32
+            },
+            "evidence_f1": {
+              "mean": 0.054557291666666674,
+              "ci95": [
+                -0.012760416666666666,
+                0.1265625
+              ],
+              "questions": 32
+            },
+            "distractor_cited": {
+              "mean": -0.0625,
+              "ci95": [
+                -0.234375,
+                0.109375
+              ],
+              "questions": 32
+            }
+          },
+          "last_minus_first": {
+            "correctness": {
+              "mean": 0.0,
+              "ci95": [
+                -0.125,
+                0.125
+              ],
+              "questions": 32
+            },
+            "completeness": {
+              "mean": -0.004687499999999997,
+              "ci95": [
+                -0.109375,
+                0.09479166666666668
+              ],
+              "questions": 32
+            },
+            "evidence_f1": {
+              "mean": 0.12369791666666666,
+              "ci95": [
+                0.042968749999999986,
+                0.20963541666666666
+              ],
+              "questions": 32
+            },
+            "distractor_cited": {
+              "mean": -0.25,
+              "ci95": [
+                -0.4375,
+                -0.09375
+              ],
+              "questions": 32
+            }
+          }
+        },
+        "correctness_changed": {
+          "mean": 0.1875,
+          "ci95": [
+            0.0625,
+            0.34375
+          ],
+          "questions": 32
+        },
+        "citation_set_changed": {
+          "mean": 0.46875,
+          "ci95": [
+            0.3125,
+            0.625
+          ],
+          "questions": 32
+        },
+        "correctness_pattern_counts": {
+          "always_correct": 10,
+          "always_wrong": 16,
+          "changes": 6
+        },
+        "citation_rates": [
+          [
+            1.0,
+            0.40625,
+            0.40625
+          ],
+          [
+            1.0,
+            0.15625,
+            0.1875
+          ],
+          [
+            1.0,
+            0.15625,
+            0.15625
+          ]
+        ]
+      },
+      "nearby": {
+        "means": {
+          "correctness": [
+            0.34375,
+            0.375,
+            0.375
+          ],
+          "completeness": [
+            0.5542410714285714,
+            0.5436011904761905,
+            0.5008928571428571
+          ],
+          "evidence_f1": [
+            0.5850818452380953,
+            0.5809151785714286,
+            0.5942336309523809
+          ],
+          "distractor_cited": [
+            0.96875,
+            0.96875,
+            0.9375
+          ]
+        },
+        "contrasts": {
+          "middle_minus_edges": {
+            "correctness": {
+              "mean": 0.015625,
+              "ci95": [
+                -0.109375,
+                0.140625
+              ],
+              "questions": 32
+            },
+            "completeness": {
+              "mean": 0.016034226190476192,
+              "ci95": [
+                -0.08537946428571429,
+                0.11004464285714285
+              ],
+              "questions": 32
+            },
+            "evidence_f1": {
+              "mean": -0.008742559523809531,
+              "ci95": [
+                -0.05163690476190477,
+                0.029464285714285703
+              ],
+              "questions": 32
+            },
+            "distractor_cited": {
+              "mean": 0.015625,
+              "ci95": [
+                -0.0625,
+                0.09375
+              ],
+              "questions": 32
+            }
+          },
+          "last_minus_first": {
+            "correctness": {
+              "mean": 0.03125,
+              "ci95": [
+                0.0,
+                0.09375
+              ],
+              "questions": 32
+            },
+            "completeness": {
+              "mean": -0.05334821428571429,
+              "ci95": [
+                -0.1351190476190476,
+                0.021651785714285714
+              ],
+              "questions": 32
+            },
+            "evidence_f1": {
+              "mean": 0.00915178571428572,
+              "ci95": [
+                -0.03616071428571428,
+                0.060416666666666674
+              ],
+              "questions": 32
+            },
+            "distractor_cited": {
+              "mean": -0.03125,
+              "ci95": [
+                -0.125,
+                0.0625
+              ],
+              "questions": 32
+            }
+          }
+        },
+        "correctness_changed": {
+          "mean": 0.15625,
+          "ci95": [
+            0.03125,
+            0.28125
+          ],
+          "questions": 32
+        },
+        "citation_set_changed": {
+          "mean": 0.3125,
+          "ci95": [
+            0.15625,
+            0.46875
+          ],
+          "questions": 32
+        },
+        "correctness_pattern_counts": {
+          "always_correct": 9,
+          "always_wrong": 18,
+          "changes": 5
+        },
+        "citation_rates": [
+          [
+            0.96875,
+            0.9375,
+            0.90625
+          ],
+          [
+            0.96875,
+            0.9375,
+            0.9375
+          ],
+          [
+            1.0,
+            0.90625,
+            0.84375
+          ]
+        ]
+      }
+    },
+    "distractor8b_v1": {
+      "random": {
+        "means": {
+          "correctness": [
+            0.46875,
+            0.34375,
+            0.34375
+          ],
+          "completeness": [
+            0.5886160714285714,
+            0.5290178571428571,
+            0.544345238095238
+          ],
+          "evidence_f1": [
+            0.9791666666666666,
+            0.984375,
+            0.984375
+          ],
+          "distractor_cited": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "contrasts": {
+          "middle_minus_edges": {
+            "correctness": {
+              "mean": -0.0625,
+              "ci95": [
+                -0.171875,
+                0.03125
+              ],
+              "questions": 32
+            },
+            "completeness": {
+              "mean": -0.03746279761904762,
+              "ci95": [
+                -0.109375,
+                0.026078869047619045
+              ],
+              "questions": 32
+            },
+            "evidence_f1": {
+              "mean": 0.002604166666666668,
+              "ci95": [
+                -0.015624999999999997,
+                0.0234375
+              ],
+              "questions": 32
+            },
+            "distractor_cited": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "questions": 32
+            }
+          },
+          "last_minus_first": {
+            "correctness": {
+              "mean": -0.125,
+              "ci95": [
+                -0.28125,
+                0.0
+              ],
+              "questions": 32
+            },
+            "completeness": {
+              "mean": -0.044270833333333336,
+              "ci95": [
+                -0.14583333333333334,
+                0.0625
+              ],
+              "questions": 32
+            },
+            "evidence_f1": {
+              "mean": 0.005208333333333332,
+              "ci95": [
+                -0.03125,
+                0.046875
+              ],
+              "questions": 32
+            },
+            "distractor_cited": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "questions": 32
+            }
+          }
+        },
+        "correctness_changed": {
+          "mean": 0.21875,
+          "ci95": [
+            0.09375,
+            0.375
+          ],
+          "questions": 32
+        },
+        "citation_set_changed": {
+          "mean": 0.0625,
+          "ci95": [
+            0.0,
+            0.15625
+          ],
+          "questions": 32
+        },
+        "correctness_pattern_counts": {
+          "always_correct": 9,
+          "always_wrong": 16,
+          "changes": 7
+        },
+        "citation_rates": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "nearby": {
+        "means": {
+          "correctness": [
+            0.40625,
+            0.4375,
+            0.375
+          ],
+          "completeness": [
+            0.553422619047619,
+            0.575595238095238,
+            0.4974702380952381
+          ],
+          "evidence_f1": [
+            0.8497825091575092,
+            0.7500057234432235,
+            0.868452380952381
+          ],
+          "distractor_cited": [
+            0.3125,
+            0.59375,
+            0.25
+          ]
+        },
+        "contrasts": {
+          "middle_minus_edges": {
+            "correctness": {
+              "mean": 0.046875,
+              "ci95": [
+                -0.109375,
+                0.203125
+              ],
+              "questions": 32
+            },
+            "completeness": {
+              "mean": 0.050148809523809526,
+              "ci95": [
+                -0.052976190476190475,
+                0.16555059523809523
+              ],
+              "questions": 32
+            },
+            "evidence_f1": {
+              "mean": -0.10911172161172161,
+              "ci95": [
+                -0.16488095238095238,
+                -0.057921245421245424
+              ],
+              "questions": 32
+            },
+            "distractor_cited": {
+              "mean": 0.3125,
+              "ci95": [
+                0.171875,
+                0.453125
+              ],
+              "questions": 32
+            }
+          },
+          "last_minus_first": {
+            "correctness": {
+              "mean": -0.03125,
+              "ci95": [
+                -0.15625,
+                0.09375
+              ],
+              "questions": 32
+            },
+            "completeness": {
+              "mean": -0.05595238095238095,
+              "ci95": [
+                -0.16770833333333332,
+                0.06235119047619048
+              ],
+              "questions": 32
+            },
+            "evidence_f1": {
+              "mean": 0.01866987179487179,
+              "ci95": [
+                -0.05008012820512821,
+                0.10304487179487179
+              ],
+              "questions": 32
+            },
+            "distractor_cited": {
+              "mean": -0.0625,
+              "ci95": [
+                -0.21875,
+                0.09375
+              ],
+              "questions": 32
+            }
+          }
+        },
+        "correctness_changed": {
+          "mean": 0.3125,
+          "ci95": [
+            0.15625,
+            0.46875
+          ],
+          "questions": 32
+        },
+        "citation_set_changed": {
+          "mean": 0.59375,
+          "ci95": [
+            0.4375,
+            0.75
+          ],
+          "questions": 32
+        },
+        "correctness_pattern_counts": {
+          "always_correct": 8,
+          "always_wrong": 14,
+          "changes": 10
+        },
+        "citation_rates": [
+          [
+            0.96875,
+            0.125,
+            0.28125
+          ],
+          [
+            1.0,
+            0.40625,
+            0.53125
+          ],
+          [
+            1.0,
+            0.125,
+            0.1875
+          ]
+        ]
+      }
+    }
+  },
+  "identical_answer_score_disagreements": [],
+  "sft_middle_effect_difference": {
+    "random": {
+      "correctness": {
+        "mean": -0.0625,
+        "ci95": [
+          -0.171875,
+          0.03125
+        ],
+        "questions": 32
+      },
+      "completeness": {
+        "mean": -0.03333333333333333,
+        "ci95": [
+          -0.1140625,
+          0.04479166666666667
+        ],
+        "questions": 32
+      },
+      "evidence_f1": {
+        "mean": -0.051953125,
+        "ci95": [
+          -0.12591145833333334,
+          0.018359374999999997
+        ],
+        "questions": 32
+      },
+      "distractor_cited": {
+        "mean": 0.0625,
+        "ci95": [
+          -0.109375,
+          0.234375
+        ],
+        "questions": 32
+      }
+    },
+    "nearby": {
+      "correctness": {
+        "mean": 0.03125,
+        "ci95": [
+          -0.1875,
+          0.234375
+        ],
+        "questions": 32
+      },
+      "completeness": {
+        "mean": 0.03411458333333333,
+        "ci95": [
+          -0.10781249999999999,
+          0.18385416666666668
+        ],
+        "questions": 32
+      },
+      "evidence_f1": {
+        "mean": -0.10036916208791208,
+        "ci95": [
+          -0.16819196428571428,
+          -0.03091517857142858
+        ],
+        "questions": 32
+      },
+      "distractor_cited": {
+        "mean": 0.296875,
+        "ci95": [
+          0.140625,
+          0.46875
+        ],
+        "questions": 32
+      }
+    }
+  }
+}

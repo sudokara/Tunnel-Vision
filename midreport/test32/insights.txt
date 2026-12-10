@@ -1,0 +1,29 @@
+Matched test insights: 32 questions x 9 contexts x three models
+All human reviews applied; no unresolved scores. Percentages below use all matched questions.
+
+Model                 Clean correct  Noisy correct  Clean F1  Noisy F1
+Frozen base                43.75       39.84       90.78       82.01
+Clean SFT                  43.75       37.89      100.00       75.27
+Distractor SFT             40.62       40.23       93.39       91.03
+
+Distractor SFT minus clean SFT (paired differences):
+Clean Correctness: -3.12 percentage points (95% interval -15.62 to +9.38).
+Clean Completeness: -2.14 percentage points (95% interval -13.87 to +9.32).
+Clean Evidence F1: -6.61 percentage points (95% interval -13.23 to -1.56).
+Noisy Correctness: +2.34 percentage points (95% interval -0.39 to +5.47).
+Noisy Completeness: +0.65 percentage points (95% interval -1.63 to +2.99).
+Noisy Evidence F1: +15.76 percentage points (95% interval +10.53 to +20.69).
+
+Interpretation:
+The clearest observed benefit of distractor training is evidence-page selection in noisy contexts. It substantially reduces the evidence-F1 loss of clean-only SFT.
+Answer correctness and completeness show much smaller noisy-context gains. Their paired intervals include zero in this evaluation, so these results do not establish an answer-quality improvement.
+Clean-context correctness differs by just one question between the SFT models. This small panel does not establish a clean-answer degradation; the corresponding interval also includes zero.
+The frozen base remains competitive on answer correctness. Clean-only SFT improves claim completeness descriptively, but does not establish an answer-correctness gain over the base on this panel.
+These are aggregate observations from one response per question/context, not causal explanations of training behavior.
+
+How to read these results:
+Same 32 questions for all models. Noisy scores average the eight tested noisy contexts within each question, then average questions; this is the tested grid, not a balanced full factorial. Correctness requires a fully correct answer. Evidence F1 measures annotated page-set overlap.
+Uncertainty uses 5000 source-document bootstrap resamples, seed 42. Model differences are paired within question before resampling; the 288 contexts per model are not 288 independent questions.
+Evidence F1 measures agreement with annotated gold page sets, not whether every generated claim is visually supported.
+Valid generations without a final answer remain zero-scored. Missing reasoning boundaries are excluded only from the reasoning-pair plots. Shorter parsed reasoning is not proof of better reasoning.
+Earlier comparisons excluded one question pending human review. This report includes it; use these full-panel values instead of the earlier 31-question values.

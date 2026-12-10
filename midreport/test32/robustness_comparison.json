@@ -1,0 +1,324 @@
+{
+  "provenance": {
+    "base8b_v1": {
+      "manifest_hash": "2e0a77c1ebab3c410317bd413133b0e0257c4a45f6d48bd0f2a6a46681f4f43e",
+      "human_labels_hash": "fb8c6362c24c3eaa56ca4d31e290c1a771521604a62ea7711ac7b69a2274d776",
+      "human_adjudicated_responses": 11
+    },
+    "clean8b_v1": {
+      "manifest_hash": "2e0a77c1ebab3c410317bd413133b0e0257c4a45f6d48bd0f2a6a46681f4f43e",
+      "human_labels_hash": "a1cced7cc873317dbd22868f72e12830d1c9e8384c4c33233e97c3d029500425",
+      "human_adjudicated_responses": 25
+    },
+    "distractor8b_v1": {
+      "manifest_hash": "2e0a77c1ebab3c410317bd413133b0e0257c4a45f6d48bd0f2a6a46681f4f43e",
+      "human_labels_hash": "0cc0e142cafc03106615ce83d016df18963fec76e55fabbe9cf7a8b83579ef0b",
+      "human_adjudicated_responses": 24
+    }
+  },
+  "bootstrap_repetitions": 5000,
+  "bootstrap_seed": 42,
+  "panels": {
+    "Number of random pages\nGold first": {
+      "metric": "correctness",
+      "labels": [
+        "0",
+        "1",
+        "2",
+        "4"
+      ],
+      "conditions": [
+        [
+          "clean"
+        ],
+        [
+          "random_1_beginning"
+        ],
+        [
+          "random_2_beginning"
+        ],
+        [
+          "random_4_beginning"
+        ]
+      ],
+      "models": {
+        "base8b_v1": [
+          {
+            "mean": 0.4375,
+            "ci95": [
+              0.28125,
+              0.625
+            ],
+            "questions": 32
+          },
+          {
+            "mean": 0.40625,
+            "ci95": [
+              0.25,
+              0.59375
+            ],
+            "questions": 32
+          },
+          {
+            "mean": 0.375,
+            "ci95": [
+              0.21875,
+              0.53125
+            ],
+            "questions": 32
+          },
+          {
+            "mean": 0.40625,
+            "ci95": [
+              0.25,
+              0.59375
+            ],
+            "questions": 32
+          }
+        ],
+        "clean8b_v1": [
+          {
+            "mean": 0.4375,
+            "ci95": [
+              0.28125,
+              0.625
+            ],
+            "questions": 32
+          },
+          {
+            "mean": 0.375,
+            "ci95": [
+              0.21875,
+              0.53125
+            ],
+            "questions": 32
+          },
+          {
+            "mean": 0.40625,
+            "ci95": [
+              0.25,
+              0.59375
+            ],
+            "questions": 32
+          },
+          {
+            "mean": 0.34375,
+            "ci95": [
+              0.1875,
+              0.5
+            ],
+            "questions": 32
+          }
+        ],
+        "distractor8b_v1": [
+          {
+            "mean": 0.40625,
+            "ci95": [
+              0.21875,
+              0.59375
+            ],
+            "questions": 32
+          },
+          {
+            "mean": 0.46875,
+            "ci95": [
+              0.28125,
+              0.625
+            ],
+            "questions": 32
+          },
+          {
+            "mean": 0.46875,
+            "ci95": [
+              0.3125,
+              0.65625
+            ],
+            "questions": 32
+          },
+          {
+            "mean": 0.375,
+            "ci95": [
+              0.21875,
+              0.5625
+            ],
+            "questions": 32
+          }
+        ]
+      }
+    },
+    "Distractor type: two pages\nAverage of all three positions": {
+      "metric": "evidence_f1",
+      "labels": [
+        "Random",
+        "Nearby"
+      ],
+      "conditions": [
+        [
+          "random_2_beginning",
+          "random_2_middle",
+          "random_2_end"
+        ],
+        [
+          "nearby_2_beginning",
+          "nearby_2_middle",
+          "nearby_2_end"
+        ]
+      ],
+      "models": {
+        "base8b_v1": [
+          {
+            "mean": 0.8741319444444444,
+            "ci95": [
+              0.7994791666666666,
+              0.9375
+            ],
+            "questions": 32
+          },
+          {
+            "mean": 0.7507688492063492,
+            "ci95": [
+              0.673611111111111,
+              0.8200396825396825
+            ],
+            "questions": 32
+          }
+        ],
+        "clean8b_v1": [
+          {
+            "mean": 0.8782118055555556,
+            "ci95": [
+              0.8268229166666666,
+              0.9271701388888889
+            ],
+            "questions": 32
+          },
+          {
+            "mean": 0.5867435515873016,
+            "ci95": [
+              0.5428323412698413,
+              0.6341393849206349
+            ],
+            "questions": 32
+          }
+        ],
+        "distractor8b_v1": [
+          {
+            "mean": 0.9826388888888888,
+            "ci95": [
+              0.9618055555555556,
+              1.0
+            ],
+            "questions": 32
+          },
+          {
+            "mean": 0.8227468711843712,
+            "ci95": [
+              0.7641865079365079,
+              0.8785714285714286
+            ],
+            "questions": 32
+          }
+        ]
+      }
+    },
+    "Gold position\nTwo nearby pages": {
+      "metric": "evidence_f1",
+      "labels": [
+        "First",
+        "Middle",
+        "Last"
+      ],
+      "conditions": [
+        [
+          "nearby_2_beginning"
+        ],
+        [
+          "nearby_2_middle"
+        ],
+        [
+          "nearby_2_end"
+        ]
+      ],
+      "models": {
+        "base8b_v1": [
+          {
+            "mean": 0.7679315476190476,
+            "ci95": [
+              0.6726190476190476,
+              0.8504464285714286
+            ],
+            "questions": 32
+          },
+          {
+            "mean": 0.7369791666666666,
+            "ci95": [
+              0.6338541666666666,
+              0.8270833333333333
+            ],
+            "questions": 32
+          },
+          {
+            "mean": 0.7473958333333334,
+            "ci95": [
+              0.6614583333333333,
+              0.8255208333333334
+            ],
+            "questions": 32
+          }
+        ],
+        "clean8b_v1": [
+          {
+            "mean": 0.5850818452380953,
+            "ci95": [
+              0.5282738095238095,
+              0.6402157738095238
+            ],
+            "questions": 32
+          },
+          {
+            "mean": 0.5809151785714286,
+            "ci95": [
+              0.5249255952380952,
+              0.6352306547619048
+            ],
+            "questions": 32
+          },
+          {
+            "mean": 0.5942336309523809,
+            "ci95": [
+              0.54921875,
+              0.6444940476190476
+            ],
+            "questions": 32
+          }
+        ],
+        "distractor8b_v1": [
+          {
+            "mean": 0.8497825091575092,
+            "ci95": [
+              0.7635416666666667,
+              0.9234432234432235
+            ],
+            "questions": 32
+          },
+          {
+            "mean": 0.7500057234432235,
+            "ci95": [
+              0.6815533424908424,
+              0.8203182234432235
+            ],
+            "questions": 32
+          },
+          {
+            "mean": 0.868452380952381,
+            "ci95": [
+              0.8032738095238096,
+              0.9267857142857143
+            ],
+            "questions": 32
+          }
+        ]
+      }
+    }
+  }
+}
