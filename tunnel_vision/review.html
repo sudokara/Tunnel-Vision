@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UniDoc answer review</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 system-ui, sans-serif; color: #17233b; background: #f2f5fa; }
+  header { padding: 18px 24px; background: #fff; border-bottom: 1px solid #d3dcea; }
+  h1 { font-size: 1.5rem; margin: 0; } h2 { font-size: 1.12rem; margin: 0 0 12px; }
+  p { margin: 0 0 12px; } button, select, textarea { font: inherit; }
+  button, select { padding: 8px 12px; border: 1px solid #a7b5ca; border-radius: 6px; background: #fff; color: inherit; }
+  button { cursor: pointer; } button:disabled { opacity: .45; cursor: default; }
+  button.primary { color: #fff; background: #334bc2; border-color: #334bc2; }
+  button[aria-pressed="true"] { background: #e4eaff; border-color: #334bc2; }
+  :focus-visible { outline: 3px solid #7064e8; outline-offset: 2px; }
+  .toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+  #case { flex: 1; min-width: 240px; max-width: 650px; }
+  main { max-width: 1600px; margin: auto; padding: 20px; }
+  .card { background: #fff; border: 1px solid #d3dcea; border-radius: 10px; padding: 20px; margin-bottom: 18px; }
+  .columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px; }
+  .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .text { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .muted, #meta { color: #50617c; font-size: .9rem; } #meta { margin-top: 10px; }
+  .claim { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 14px; margin: 12px 0; }
+  .claim select { min-width: 130px; } label { display: block; }
+  textarea { display: block; width: 100%; min-height: 110px; padding: 10px; border: 1px solid #a7b5ca; border-radius: 6px; margin-top: 6px; }
+  details { margin-top: 18px; } summary { cursor: pointer; font-weight: 600; }
+  #page-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+  #page-info { margin: 12px 0; } #page-image { display: block; width: 100%; cursor: zoom-in; }
+  #warning { color: #8b3610; } #message { min-height: 1.5em; color: #8b3610; margin: 10px 0 0; }
+  dialog { padding: 14px; width: 96vw; max-width: 1800px; height: 94vh; border: 1px solid #a7b5ca; border-radius: 8px; }
+  dialog::backdrop { background: #17233baa; } dialog img { display: block; width: 100%; margin-top: 12px; }
+  @media (max-width: 950px) { .columns, .answers { grid-template-columns: 1fr; } main { padding: 12px; } }
+</style>
+<header>
+  <h1 id="review-title">UniDoc answer review</h1>
+  <p class="muted">Review the reference and final answer against the supplied pages. Images are embedded; this file works offline.</p>
+  <div class="toolbar">
+    <button id="previous" type="button">Previous</button>
+    <select id="case" aria-label="Review case"></select>
+    <button id="next" type="button">Next</button>
+    <span id="progress" role="status"></span>
+    <button id="export" class="primary" type="button">Download reviewed JSONL</button>
+  </div>
+  <p id="message" role="status"></p>
+</header>
+<main id="review-content">
+  <div class="card"><h2 id="question"></h2><div id="meta"></div></div>
+  <div class="columns">
+    <section aria-label="Answers and decisions">
+      <div class="card answers">
+        <div><h2>Reference answer</h2><p id="reference" class="text"></p></div>
+        <div><h2>Generated final answer</h2><p id="answer" class="text"></p></div>
+      </div>
+      <div class="card">
+        <h2>Your decision</h2>
+        <p class="muted">Check each required claim. Fully correct means all claims are covered and there are no material errors. Extra details absent from the reference can still be valid: check the images.</p>
+        <p class="muted">If the checklist itself seems wrong, leave the case pending and record the issue in your notes.</p>
+        <div id="claims"></div>
+        <label for="correct">Is the answer fully correct?</label>
+        <select id="correct"><option value="">Not reviewed</option><option value="true">Yes</option><option value="false">No</option></select>
+        <label for="notes" style="margin-top:16px">Notes and source-page observations</label>
+        <textarea id="notes" placeholder="Explain material errors, omitted claims, or why extra details are supported."></textarea>
+        <p id="warning" role="status"></p>
+        <details><summary>Show model judge assessment</summary><div id="judge" class="text"></div></details>
+      </div>
+    </section>
+    <section class="card" aria-label="Supplied document pages">
+      <h2>Supplied pages, in input order</h2>
+      <div id="page-buttons"></div>
+      <p id="page-info" class="muted"></p>
+      <button id="enlarge" type="button">Enlarge page</button>
+      <p class="muted">Gold = annotated evidence. Added pages can still contain relevant facts. Cited = included in the model's evidence list.</p>
+      <img id="page-image" alt="">
+    </section>
+  </div>
+  <p class="muted">Drafts are saved in this browser when local storage is available. Download JSONL to keep a durable copy. No labels are applied to experiment results from this page.</p>
+</main>
+<dialog id="zoom" aria-label="Enlarged source page"><button id="close-zoom" type="button">Close enlarged page</button><img id="zoom-image" alt=""></dialog>
+<script id="review-data" type="application/json">__REVIEW_DATA__</script>
+<script>
+const data = JSON.parse(document.getElementById('review-data').textContent);
+const $ = id => document.getElementById(id);
+document.title = $('review-title').textContent = `UniDoc answer review · ${data.run_name}`;
+let current = 0;
+let drafts = data.cases.map(({audit}) => ({
+  correct: audit.human_correct,
+  coverage: audit.human_coverage || audit.judge.claims.map(() => null),
+  notes: audit.human_notes || ''
+}));
+try { drafts = JSON.parse(localStorage.getItem(data.storage_key)) || drafts; }
+catch { $('message').textContent = 'Browser storage unavailable. Download your decisions before closing.'; }
+
+function complete(draft) {
+  return typeof draft.correct === 'boolean' && draft.coverage.every(v => typeof v === 'boolean') &&
+    (!draft.correct || draft.coverage.every(v => v));
+}
+function booleanValue(value) { return value === '' ? null : value === 'true'; }
+function save() {
+  try { localStorage.setItem(data.storage_key, JSON.stringify(drafts)); }
+  catch { $('message').textContent = 'Could not save drafts in this browser. Download your decisions.'; }
+  $('progress').textContent = `${drafts.filter(complete).length} / ${drafts.length} reviewed`;
+  const draft = drafts[current];
+  $('warning').textContent = draft.correct === true && !draft.coverage.every(v => v === true)
+    ? 'A fully correct answer requires Yes for every required claim.' : '';
+}
+function showPage(index) {
+  const page = data.cases[current].pages[index];
+  $('page-image').src = data.images[page.image];
+  $('page-image').alt = page.id;
+  $('page-info').textContent = `${page.id} | ${page.gold ? 'Gold evidence' : 'Added page'} | ${page.cited ? 'Cited' : 'Not cited'}`;
+  [...$('page-buttons').children].forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+}
+function render() {
+  const {audit, variant, pages} = data.cases[current], draft = drafts[current];
+  $('case').value = String(current);
+  $('previous').disabled = current === 0;
+  $('next').disabled = current === data.cases.length - 1;
+  $('question').textContent = audit.question;
+  $('meta').textContent = `${current + 1} of ${data.cases.length} | ${variant} | ${audit.question_id} | response ${audit.sample_id}`;
+  $('reference').textContent = audit.reference_answer;
+  $('answer').textContent = audit.candidate_final_answer;
+  $('claims').replaceChildren();
+  audit.judge.claims.forEach((claim, i) => {
+    const row = document.createElement('div'), label = document.createElement('label'), select = document.createElement('select');
+    row.className = 'claim'; label.textContent = claim; label.htmlFor = `claim-${i}`; select.id = label.htmlFor;
+    for (const [value, text] of [['', 'Not reviewed'], ['true', 'Covered'], ['false', 'Not covered']]) select.add(new Option(text, value));
+    select.value = draft.coverage[i] === null ? '' : String(draft.coverage[i]);
+    select.onchange = () => { draft.coverage[i] = booleanValue(select.value); save(); };
+    row.append(label, select); $('claims').append(row);
+  });
+  $('correct').value = draft.correct === null ? '' : String(draft.correct);
+  $('notes').value = draft.notes;
+  $('judge').textContent = `Correct: ${audit.judge.correct}\nCoverage: ${JSON.stringify(audit.judge.coverage)}\nMaterial errors: ${JSON.stringify(audit.judge.material_errors)}\n${audit.judge.explanation}`;
+  $('judge').parentElement.open = false;
+  $('page-buttons').replaceChildren();
+  pages.forEach((page, i) => {
+    const button = document.createElement('button'); button.type = 'button';
+    button.textContent = `Page ${i + 1} · ${page.gold ? 'Gold' : 'Added'}`;
+    button.onclick = () => showPage(i); $('page-buttons').append(button);
+  });
+  showPage(0); save();
+}
+data.cases.forEach(({audit, variant}, i) => $('case').add(new Option(`${i + 1}. ${variant} · ${audit.question.slice(0, 85)}`, i)));
+$('case').onchange = () => { current = Number($('case').value); render(); };
+$('previous').onclick = () => { current--; render(); };
+$('next').onclick = () => { current++; render(); };
+$('correct').onchange = () => { drafts[current].correct = booleanValue($('correct').value); save(); };
+$('notes').oninput = () => { drafts[current].notes = $('notes').value; save(); };
+$('enlarge').onclick = $('page-image').onclick = () => {
+  $('zoom-image').src = $('page-image').src; $('zoom-image').alt = $('page-image').alt; $('zoom').showModal();
+};
+$('close-zoom').onclick = () => $('zoom').close();
+$('export').onclick = () => {
+  const reviewed = data.cases.flatMap(({audit}, i) => complete(drafts[i]) ? [{
+    ...audit, human_correct: drafts[i].correct, human_coverage: drafts[i].coverage, human_notes: drafts[i].notes
+  }] : []);
+  if (!reviewed.length) { $('message').textContent = 'Finish the claim checks and correctness decision for at least one case.'; return; }
+  const blob = new Blob([reviewed.map(row => JSON.stringify(row)).join('\n') + '\n'], {type: 'application/x-ndjson'});
+  const url = URL.createObjectURL(blob), link = document.createElement('a');
+  link.href = url; link.download = data.download_name; document.body.append(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  $('message').textContent = `Downloaded ${reviewed.length} reviewed cases. ${drafts.length - reviewed.length} remain pending.`;
+};
+if (data.cases.length) {
+  render();
+} else {
+  $('review-content').hidden = true;
+  for (const id of ['previous', 'next', 'case', 'export']) $(id).disabled = true;
+  $('progress').textContent = 'No cases awaiting review';
+  $('message').textContent = 'There are no unresolved cases in this review queue.';
+}
+</script>
+</html>
