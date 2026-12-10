@@ -130,7 +130,7 @@ def summarize(run_dir):
                "evidence_parse_failures": sum("invalid_evidence_format" in p.get("parse_errors", []) for p in predictions.values()),
                "notes": ["Metric fractions use the 0-1 scale.",
                    "Primary metrics stay null until every question has all required scores; partial means are explicitly labeled.",
-                   "Two responses are averaged within each question. CI resamples source documents.",
+                   f"{meta['config']['responses']} response(s) averaged within each question/context. CI resamples source documents.",
                    "Evidence-page scores in oracle clean contexts are weak grounding tests.",
                    "Use by_condition for primary comparisons; overall pools context examples.",
                    "Infrastructure errors are unscored; valid generations without final answers score zero."],
