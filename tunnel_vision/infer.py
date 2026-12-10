@@ -53,13 +53,21 @@ def init_run(output, config, rows):
     return meta
 
 
-def run(args):
+def interrupted(signum, frame):
+    raise KeyboardInterrupt("Termination requested; finished responses are already saved")
+
+
+def run(args, generator=None, experiment=None):
+    signal.signal(signal.SIGTERM, interrupted)
     rows = load_rows(args.manifest)
     resolve_model(args)
     output = Path(args.output_dir)
     output.mkdir(parents=True, exist_ok=True)
     with exclusive_lock(output / ".inference.lock"):
-        meta = init_run(output, run_config(args, rows), rows)
+        config = run_config(args, rows)
+        if experiment is not None:
+            config["experiment"] = experiment
+        meta = init_run(output, config, rows)
         result_file = output / "predictions.jsonl"
         existing = read_jsonl(result_file, repair_tail=True)
         latest = {(example_id(r), r["sample_id"]): r for r in existing}
@@ -121,14 +129,18 @@ def run(args):
                         torch.cuda.reset_peak_memory_stats()
                         torch.cuda.synchronize()
                         started = time.monotonic()
+                        generation_metadata = {}
                         with torch.inference_mode():
-                            generated = model.generate(
-                                **inputs, max_new_tokens=args.max_new_tokens, do_sample=True,
-                                temperature=args.temperature, top_p=args.top_p, top_k=0,
-                                repetition_penalty=1.0, num_return_sequences=1, use_cache=True,
-                            )
+                            if generator is None:
+                                generated = model.generate(
+                                    **inputs, max_new_tokens=args.max_new_tokens, do_sample=True,
+                                    temperature=args.temperature, top_p=args.top_p, top_k=0,
+                                    repetition_penalty=1.0, num_return_sequences=1, use_cache=True,
+                                )
+                                generated_ids = generated[0, input_tokens:].tolist()
+                            else:
+                                generated_ids, generation_metadata = generator(model, processor, inputs, args, seed, row)
                         torch.cuda.synchronize()
-                        generated_ids = generated[0, input_tokens:].tolist()
                         record.update(decode_generation(generated_ids, processor.tokenizer,
                             getattr(getattr(model, "generation_config", None), "eos_token_id", None)))
                         record.update({"status": "ok", "input_tokens": input_tokens,
@@ -138,6 +150,7 @@ def run(args):
                             "finish_reason": "stop" if record["terminated_with_eos"] else
                                 ("length" if len(generated_ids) >= args.max_new_tokens else "other"),
                         })
+                        record.update(generation_metadata)
                     except Exception as exc:
                         record.update({"status": "error", "error_type": type(exc).__name__,
                                        "error": str(exc), "elapsed_seconds": time.monotonic() - started})
@@ -162,7 +175,7 @@ def run(args):
                                "--retry-failed retries them without changing the run configuration.")
 
 
-def main():
+def argument_parser():
     parser = argparse.ArgumentParser(description=__doc__)
     model_arguments(parser)
     parser.add_argument("--manifest", required=True)
@@ -178,14 +191,23 @@ def main():
     parser.add_argument("--temperature", type=float, default=0.7)
     parser.add_argument("--top-p", type=float, default=0.95)
     parser.add_argument("--retry-failed", action="store_true")
-    args = parser.parse_args()
+    return parser
+
+
+def validate_args(args):
     if min(args.responses, args.max_new_tokens, args.max_context_tokens) < 1 or args.max_image_tokens < 128:
-        parser.error("Positive response/token limits required; image budget must be >=128")
+        raise ValueError("Positive response/token limits required; image budget must be >=128")
     if args.max_new_tokens >= args.max_context_tokens or args.temperature <= 0 or not 0 < args.top_p <= 1:
-        parser.error("Invalid context or sampling settings")
-    def interrupted(signum, frame):
-        raise KeyboardInterrupt("Termination requested; finished responses are already saved")
-    signal.signal(signal.SIGTERM, interrupted)
+        raise ValueError("Invalid context or sampling settings")
+
+
+def main():
+    parser = argument_parser()
+    args = parser.parse_args()
+    try:
+        validate_args(args)
+    except ValueError as exc:
+        parser.error(str(exc))
     run(args)
 
 
