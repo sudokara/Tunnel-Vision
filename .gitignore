@@ -8,4 +8,6 @@ __pycache__/
 /output/
 .ipynb_checkpoints/
 .env
+.DS_Store
+.mpl-cache/
 

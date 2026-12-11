@@ -1,0 +1,5 @@
+Condition,Saved,Valid answers,Judged (resolved)
+Frozen,458,457,457
+Clean-SFT,458,455,455
+Distractor-SFT,458,458,458
+Distractor-SFT + DPO,458,458,458

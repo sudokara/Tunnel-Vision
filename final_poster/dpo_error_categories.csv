@@ -1,0 +1,3 @@
+Condition,N judged,"Correct, exact gold citations","Correct, extra citations",Wrong despite gold citations,"Wrong, distractor-driven"
+Distractor-SFT,0,awaiting judge results,,,
+Distractor-SFT + DPO,0,awaiting judge results,,,
