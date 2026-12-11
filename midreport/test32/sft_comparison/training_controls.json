@@ -1,0 +1,47 @@
+{
+  "clean8b_v1": {
+    "training_contexts": 3200,
+    "training_questions": 800,
+    "clean_contexts": 3200,
+    "optimizer_steps": 400,
+    "selected_checkpoint": "/storage/runs/clean8b_v1/train/checkpoint-175"
+  },
+  "distractor8b_v1": {
+    "training_contexts": 3200,
+    "training_questions": 800,
+    "clean_contexts": 800,
+    "optimizer_steps": 400,
+    "selected_checkpoint": "/storage/runs/distractor8b_v1/train/checkpoint-400"
+  },
+  "shared_config": {
+    "model_id": "Qwen/Qwen3-VL-8B-Thinking",
+    "model_revision": "92f3c4b4feadd3a016ef468d103bb5f58b2a2c6b",
+    "adapter": null,
+    "precision": "bf16",
+    "max_context_tokens": 32768,
+    "max_image_tokens": 1024,
+    "prompt_variant": "base",
+    "attn_implementation": "sdpa",
+    "mode": "sft",
+    "data_root": "/storage/data/unidoc_source",
+    "rank": 16,
+    "epochs": 1.0,
+    "max_steps": -1,
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 2e-05,
+    "beta": 0.1,
+    "eval_steps": 25,
+    "seed": 42,
+    "eval_hash": "8b2e010aee2f8ebdd29c0bb7a6d96993efac10089355acbbf4c032452e2b5305",
+    "initial_adapter_hash": null,
+    "training_libraries": {
+      "torch": "2.10.0+cu128",
+      "torchvision": "0.25.0+cu128",
+      "transformers": "5.6.0",
+      "accelerate": "1.13.0",
+      "peft": "0.19.0"
+    },
+    "implementation_hash": "07b0affe34a1a3194ef2a99cf85d54ddadbc66b50c15650d6a2352494ac1435c"
+  },
+  "document_and_question_split_overlap": false
+}

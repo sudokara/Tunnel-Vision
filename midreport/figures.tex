@@ -1,0 +1,34 @@
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{midreport/robustness_partial.png}
+\caption{Completed clean baselines and planned robustness experiments across distractor count and evidence position. Markers at zero added distractors show means and 95\% source-document bootstrap intervals on 58 matched, fully scored questions. Remaining conditions and training methods are planned; no unmeasured curves are interpolated. Evidence F1 is page-set overlap in gold-only inputs.}
+\label{fig:robustness-partial}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{midreport/paired_reasoning_length.png}
+\caption{Reasoning-token counts on 58 matched, fully scored questions. Each point represents one question; points below the diagonal have shorter reasoning with Idis guidance. Colors describe reference-based judged correctness transitions.}
+\label{fig:paired-reasoning-length}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{midreport/correctness_transitions.png}
+\caption{Paired correctness transitions on 58 fully scored questions. Counts and percentages use all 58 pairs. Review-pending and missing-image pairs are excluded from both conditions.}
+\label{fig:correctness-transitions}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{midreport/results_by_modality.png}
+\caption{Exploratory correctness and completeness by modality on the same 58 matched questions. Bars are 95\% source-document bootstrap intervals; small subgroup sizes limit interpretation.}
+\label{fig:results-by-modality}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{midreport/reasoning_length_distribution.png}
+\caption{Reasoning lengths on the same 58 matched questions. Dots are individual responses, center lines are medians, boxes span the interquartile range, and whiskers extend to the most extreme values within 1.5 interquartile ranges; all observations are shown as dots.}
+\label{fig:reasoning-length-distribution}
+\end{figure}

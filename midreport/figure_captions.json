@@ -1,0 +1,7 @@
+{
+  "robustness_partial": "Completed clean baselines and planned robustness experiments across distractor count and evidence position. Markers at zero added distractors show means and 95% source-document bootstrap intervals on 58 matched, fully scored questions. Remaining conditions and training methods are planned; no unmeasured curves are interpolated. Evidence F1 is page-set overlap in gold-only inputs.",
+  "paired_reasoning_length": "Reasoning-token counts on 58 matched, fully scored questions. Each point represents one question; points below the diagonal have shorter reasoning with Idis guidance. Colors describe reference-based judged correctness transitions.",
+  "correctness_transitions": "Paired correctness transitions on 58 fully scored questions. Counts and percentages use all 58 pairs. Review-pending and missing-image pairs are excluded from both conditions.",
+  "results_by_modality": "Exploratory correctness and completeness by modality on the same 58 matched questions. Bars are 95% source-document bootstrap intervals; small subgroup sizes limit interpretation.",
+  "reasoning_length_distribution": "Reasoning lengths on the same 58 matched questions. Dots are individual responses, center lines are medians, boxes span the interquartile range, and whiskers extend to the most extreme values within 1.5 interquartile ranges; all observations are shown as dots."
+}

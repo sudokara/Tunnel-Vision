@@ -1,0 +1,273 @@
+{
+  "base_run": "/Users/sudokara/CMU/Fall 2026/10-623 GenAI/Project/results/delta_a100_interactive_timing80",
+  "guided_run": "/Users/sudokara/CMU/Fall 2026/10-623 GenAI/Project/results/delta_a100_idis_r1",
+  "planned_questions": 100,
+  "common_saved_pairs": 80,
+  "both_generated_pairs": 65,
+  "fully_scored_pairs": 58,
+  "source_documents": 55,
+  "excluded_from_common_missing_images": 15,
+  "excluded_from_valid_pending_review": 7,
+  "statistics": {
+    "correctness": {
+      "base": 0.3275862068965517,
+      "idis": 0.25862068965517243,
+      "delta": -0.06896551724137928,
+      "base_ci": [
+        0.21428571428571427,
+        0.45
+      ],
+      "idis_ci": [
+        0.15,
+        0.3793103448275862
+      ],
+      "delta_ci": [
+        -0.15254237288135591,
+        0.0
+      ]
+    },
+    "completeness": {
+      "base": 0.5709838533114395,
+      "idis": 0.5241003010399562,
+      "delta": -0.04688355227148333,
+      "base_ci": [
+        0.4660709325396827,
+        0.6775140977443609
+      ],
+      "idis_ci": [
+        0.42019607126042496,
+        0.6274011737270665
+      ],
+      "delta_ci": [
+        -0.1247668027492508,
+        0.028070510027463347
+      ]
+    },
+    "evidence_f1": {
+      "base": 0.7585112205801859,
+      "idis": 0.7855227148330596,
+      "delta": 0.027011494252873636,
+      "base_ci": [
+        0.694067821067821,
+        0.8209222280866366
+      ],
+      "idis_ci": [
+        0.7185351180702166,
+        0.8483434520208566
+      ],
+      "delta_ci": [
+        -0.004678362573099171,
+        0.07055890804597689
+      ]
+    },
+    "reasoning_tokens": {
+      "base": 994.7413793103449,
+      "idis": 982.3275862068965,
+      "delta": -12.41379310344837,
+      "base_ci": [
+        768.753046679198,
+        1235.8272321428572
+      ],
+      "idis_ci": [
+        779.2878389830508,
+        1199.0543859649117
+      ],
+      "delta_ci": [
+        -230.89649425287354,
+        199.17345095859955
+      ]
+    },
+    "truncated": {
+      "base": 0.0,
+      "idis": 0.0,
+      "delta": 0.0,
+      "base_ci": [
+        0.0,
+        0.0
+      ],
+      "idis_ci": [
+        0.0,
+        0.0
+      ],
+      "delta_ci": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "transitions": [
+    {
+      "base_correct": false,
+      "idis_correct": false,
+      "count": 38
+    },
+    {
+      "base_correct": false,
+      "idis_correct": true,
+      "count": 1
+    },
+    {
+      "base_correct": true,
+      "idis_correct": false,
+      "count": 5
+    },
+    {
+      "base_correct": true,
+      "idis_correct": true,
+      "count": 14
+    }
+  ],
+  "runtime_on_generated_pairs": [
+    {
+      "mean_generation_seconds": 38.95711431020083,
+      "median_generation_seconds": 30.250328788068146,
+      "mean_output_tokens": 1147.6923076923076,
+      "generation_gpu_hours": 0.7033923417119594
+    },
+    {
+      "mean_generation_seconds": 38.88217342747017,
+      "median_generation_seconds": 28.80625377385877,
+      "mean_output_tokens": 1134.5692307692307,
+      "generation_gpu_hours": 0.7020392424404337
+    }
+  ],
+  "bootstrap": {
+    "unit": "source_document",
+    "repetitions": 5000,
+    "seed": 42
+  },
+  "runs": [
+    {
+      "created_at": "2026-11-20T22:44:34.798345+00:00",
+      "config": {
+        "model_id": "Qwen/Qwen3-VL-8B-Thinking",
+        "model_revision": "92f3c4b4feadd3a016ef468d103bb5f58b2a2c6b",
+        "precision": "bf16",
+        "responses": 1,
+        "response_seed": 1001,
+        "max_new_tokens": 8192,
+        "max_context_tokens": 32768,
+        "max_image_tokens": 1024,
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "attn_implementation": "sdpa",
+        "cpu_offload": false,
+        "gpu_weight_memory": "10GiB",
+        "cpu_weight_memory": "8GiB",
+        "prompt_version": "clean-document-qa-v1",
+        "implementation_hash": "3f0b806e94c849cb8b9e0ad3c72dbc2f2d0467cc8aa0db95bea69915cd4419b6",
+        "prompt_hash": "051841fe6d512874dc68822aeabac8845391924c3ee2e1d23679d3f7814f5bca",
+        "manifest_hash": "3c50c6be195cfd88526335d85fc6e991d416007588d5b2fa7941a2672b7afb57"
+      },
+      "run_fingerprint": "96cdfa0b2a9a3ecf9a38a62036b9e2a63cd9ad2725403b786f75b3a4bb6dd4af",
+      "expected_questions": 100,
+      "expected_responses": 100
+    },
+    {
+      "created_at": "2026-11-21T01:50:33.156645+00:00",
+      "config": {
+        "model_id": "Qwen/Qwen3-VL-8B-Thinking",
+        "model_revision": "92f3c4b4feadd3a016ef468d103bb5f58b2a2c6b",
+        "precision": "bf16",
+        "responses": 1,
+        "response_seed": 1001,
+        "max_new_tokens": 8192,
+        "max_context_tokens": 32768,
+        "max_image_tokens": 1024,
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "attn_implementation": "sdpa",
+        "cpu_offload": false,
+        "gpu_weight_memory": "10GiB",
+        "cpu_weight_memory": "8GiB",
+        "prompt_variant": "idis",
+        "prompt_version": "clean-document-qa-v1-idis",
+        "prompt_template": "Question: {question}\n\nAnswer the question using the provided document pages.\nFirst identify the main object. Base your reasoning only on that object's own visual attributes.\nReturn your final response in this format:\n<answer>Your answer</answer>\n<evidence>[\"supporting page identifier\", \"another identifier if needed\"]</evidence>\nUse the exact document page identifiers displayed with the images.",
+        "implementation_hash": "c5cdbe73f411c2c8c2f53c805eeacf0b07b4cc12862a945e286c0bcf1bd7b211",
+        "prompt_hash": "b4dd9a2960a82c4dcff02fd9ebf58ea1d1a95567a3038e9c3c2d35ead3ccee8e",
+        "manifest_hash": "3c50c6be195cfd88526335d85fc6e991d416007588d5b2fa7941a2672b7afb57"
+      },
+      "run_fingerprint": "73e0a76b5ea2d93f43c04d7556e54e89134ae83bc2d732931d1510500687d210",
+      "expected_questions": 100,
+      "expected_responses": 100
+    }
+  ],
+  "judge": {
+    "backend": "codex",
+    "model": "gpt-6.1-sol",
+    "rubric_id": "7a39b786b9a22710329ad37144f2d17dae31a2772b0d9dded2174b31907b3c14",
+    "reference_based": true
+  },
+  "source_file_sha256": {
+    "results/delta_a100_interactive_timing80/run.json": "1b0b5224e6decf2004fd95eac3d5bba2a8fb78808bd1a3a2faafc9b3b9e3429d",
+    "results/delta_a100_interactive_timing80/manifest.jsonl": "f0d11269aef03e4327138d6b792943b7026d22f74b64c855f88afdb73d9abb7e",
+    "results/delta_a100_interactive_timing80/predictions.jsonl": "a06506a35278fc8789afee86c78c94a5d55a6228bf3bc9d9219bef7fe4c33bba",
+    "results/delta_a100_interactive_timing80/judgments.jsonl": "b3a3fde8fc6bd8472a7db1d73a8fb4f67c12e87e446df524a4cacec042231e8b",
+    "results/delta_a100_interactive_timing80/judge_config.json": "e02afce30e60d1b93e50cb193ebfe11cefdb2484abc6d2375ab60ec1462c3d5d",
+    "results/delta_a100_idis_r1/run.json": "95536a6b34afa14d9d2ba7194db0616e9717e672742b7368cfd09b21ffde5785",
+    "results/delta_a100_idis_r1/manifest.jsonl": "f0d11269aef03e4327138d6b792943b7026d22f74b64c855f88afdb73d9abb7e",
+    "results/delta_a100_idis_r1/predictions.jsonl": "5ec600d31dfa81d6d06c8a0823faa809dd1bf47466f7372a2fccc3bb2947d7f4",
+    "results/delta_a100_idis_r1/judgments.jsonl": "0936273ea01ad273140d56aa289d3ec34aa2acb585234cc2070fca84722e61b0",
+    "results/delta_a100_idis_r1/judge_config.json": "878cc75fec7c66424613c7978cb890ab7d955e78a7179a460323ffce3c864bf0"
+  },
+  "paired_question_ids": [
+    "00d275328016c155af04",
+    "013b548477449f271f1c",
+    "0516a91687ef11ccbdd5",
+    "061f98a19736ed2425b9",
+    "0884c889d084eb32b6d6",
+    "09ca520119c74b44bf79",
+    "0cfb175ebfc0d4da7e3e",
+    "15d8612f85c0a5044cce",
+    "18ab309ccd9d43925812",
+    "1a3d7b513442ffdf45ce",
+    "1caa79e061eacdef3672",
+    "1d50d655a66972fa5ab4",
+    "1da304e6755aeea144e1",
+    "27a901058fb12793b507",
+    "288188ca9d0d74267d47",
+    "28bdaaa68b17ea87d819",
+    "2996ccb09600acd084ab",
+    "2b9f909a424a19754db5",
+    "3659b1065debe6347cd3",
+    "384d4d906e459552b2c6",
+    "3bc287d96c639b800a1e",
+    "4015045a3f9ff21c249e",
+    "43ff51dfce5df432ed5b",
+    "456721816a5b9a3ba5e1",
+    "4a164bb9d402c18bb8a6",
+    "54cd35c886e9c277d05d",
+    "585d8574eee677488de2",
+    "5f55e36dcd353a0216bd",
+    "644a450506a06da711f0",
+    "657b1e884c1fd87e9068",
+    "670d124bbb9bfd792f4c",
+    "6b8163e03a3692ec6bac",
+    "6c3216430d6219da6cf1",
+    "6ce3ca06883e1297b016",
+    "6ef3c4c3cf0c006b32bf",
+    "71dd0d694856c16fe607",
+    "753c3b11ceb847fdbe8a",
+    "77a774f410d2a37fab1b",
+    "79e2cc6eac5f71a53cd4",
+    "804c3961f3a72e4fe9cf",
+    "84b5af371248e8ad21f9",
+    "8c5b4e5c95a679aec241",
+    "9577d1f771e10e229ae8",
+    "9d94a7bfa68c497fecb0",
+    "aa2ea7b4140fd078de5a",
+    "aa8ed113a4180d446b70",
+    "ab3dc884feb2b58195dc",
+    "b2bbf3d13208a7879934",
+    "c546c971a4744e504e08",
+    "c5811917166546c4e036",
+    "d414b7b66089b10b7c0c",
+    "d51cfb5084b821462abb",
+    "d84cae6e8f67c38f0563",
+    "d85a69e1b14b88ac3b8b",
+    "e24dafb474406c89eb3b",
+    "f142ab2c801a6984e1fd",
+    "f237343b8dca2460d221",
+    "ff5220550dd80f908944"
+  ]
+}

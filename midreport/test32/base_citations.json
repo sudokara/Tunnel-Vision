@@ -1,0 +1,59 @@
+{
+  "metrics": {
+    "evidence_precision": {
+      "mean": 0.9274088541666666,
+      "ci95": [
+        0.8912760416666666,
+        0.958984375
+      ],
+      "questions": 32
+    },
+    "evidence_recall": {
+      "mean": 0.8071986607142857,
+      "ci95": [
+        0.7145647321428571,
+        0.8893229166666666
+      ],
+      "questions": 32
+    },
+    "evidence_exact": {
+      "mean": 0.58203125,
+      "ci95": [
+        0.453125,
+        0.69921875
+      ],
+      "questions": 32
+    },
+    "distractor_cited": {
+      "mean": 0.12109375,
+      "ci95": [
+        0.06640625,
+        0.1796875
+      ],
+      "questions": 32
+    }
+  },
+  "outcome_counts": [
+    9,
+    93,
+    149,
+    5
+  ],
+  "outcome_shares": [
+    0.03515625,
+    0.36328125,
+    0.58203125,
+    0.01953125
+  ],
+  "questions": 32,
+  "noisy_contexts": 256,
+  "bootstrap_repetitions": 5000,
+  "bootstrap_seed": 42,
+  "input_sha256": {
+    "run.json": "f38cd0e4339065a0bca5d41be25678f371030090ec23cb213f75da3867ed9e4b",
+    "manifest.jsonl": "2ada56ca068281e30e67188bf4bcfa908a427f9f606ed70b518ee5be7d7859cb",
+    "predictions.jsonl": "adc3d0f37c592b33c6598c252946d0495cb5fea7421757b9ff7e77718ce44e8c",
+    "judgments.jsonl": "6bf2b3c92862b51422c0ebcc36d6ab7b2853503c5ae9b5273645d1bf4ba15b92",
+    "human_judgments.jsonl": "3d8e386c23e2145763f3b25f43e65331d8260acbd3fb96b16b36058d70bcb023"
+  }
+}
