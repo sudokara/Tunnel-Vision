@@ -22,6 +22,10 @@ def validate_data(train, validation, args):
             raise ValueError(f"Missing {fields} for {example_id(row)}")
         if args.mode == "dpo" and (("</think>" in row["chosen"]) != ("</think>" in row["rejected"])):
             raise ValueError("DPO responses must both include reasoning or both be final-answer-only")
+        if args.mode == "dpo":
+            target = row.get("preference_target", 1.0)
+            if isinstance(target, bool) or target not in (0.5, 1.0):
+                raise ValueError(f"Invalid DPO preference target for {example_id(row)}")
         for relative in row.get("context_image_paths", row["gold_image_paths"]):
             path = (root / relative).resolve()
             if not path.is_relative_to(root) or not path.is_file():
@@ -42,6 +46,7 @@ class Collator:
         if self.args.mode == "dpo":
             result["rejected"] = encode(row, self.processor, self.args, row["rejected"])
             result["reference_margin"] = self.reference[example_id(row)]
+            result["preference_target"] = row.get("preference_target", 1.0)
         return result
 
 
@@ -51,7 +56,10 @@ def objective(model, inputs, mode, beta):
     if mode == "sft":
         return -chosen / tokens
     rejected, _ = completion_logps(model, inputs["rejected"])
-    return -F.logsigmoid(beta * (chosen - rejected - inputs["reference_margin"]))
+    margin = beta * (chosen - rejected - inputs["reference_margin"])
+    if inputs.get("preference_target", 1.0) == 0.5:
+        return -0.5 * (F.logsigmoid(margin) + F.logsigmoid(-margin))
+    return -F.logsigmoid(margin)
 
 
 def reference_scores(model, processor, rows, args, fingerprint):

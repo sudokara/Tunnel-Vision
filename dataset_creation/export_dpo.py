@@ -39,8 +39,16 @@ def export(dataset_dir, reviews, output_dir):
             raise ValueError("Both responses need answer/evidence tags; the preferred response must cite exactly the gold set")
         if not review.get("reason", "").strip():
             raise ValueError("A human approval needs a written reason; correctness is not inferred from formatting")
-        pairs[row["split"]].append({**row, "chosen": chosen, "rejected": rejected,
-                                    "review_reason": review["reason"], "context_hash": digest(row)})
+        target = review.get("preference_target", 1.0)
+        if isinstance(target, bool) or target not in (0.5, 1.0):
+            raise ValueError("DPO preference_target must be 0.5 (tie) or 1.0 (strict preference)")
+        if target == 0.5 and set(b["predicted_page_ids"]) != set(row["gold_page_ids"]):
+            raise ValueError("Both responses in a tie must cite exactly the gold set")
+        pair = {**row, "chosen": chosen, "rejected": rejected,
+                "review_reason": review["reason"], "context_hash": digest(row)}
+        if "preference_target" in review:
+            pair["preference_target"] = target
+        pairs[row["split"]].append(pair)
         seen.add(row["question_id"])
     if not any(pairs.values()):
         raise ValueError("No approved pairs. This exporter does not generate or judge responses.")
