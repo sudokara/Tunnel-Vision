@@ -1,0 +1,33 @@
+Page-order analysis of existing test runs
+
+32 questions x two distractor types x three gold positions x three models = 576 saved responses.
+No new generation, judging, model loading or Modal invocation.
+Verified matching page IDs/image paths, unchanged question/reference, fixed distractor order, and matched sampling seeds across positions. All models share inference settings apart from adapters.
+
+Nearby distractors: where is the evidence-selection weakness?
+Model: F1 first / middle / last; added-page citations first / middle / last
+Frozen base: 76.79% / 73.70% / 74.74%; 34.38% / 34.38% / 25.00%
+Clean SFT: 58.51% / 58.09% / 59.42%; 96.88% / 96.88% / 93.75%
+Distractor SFT: 84.98% / 75.00% / 86.85%; 31.25% / 59.38% / 25.00%
+Distractor SFT, nearby Evidence F1: middle minus edges -10.91 pp (95% interval -16.49 to -5.79).
+Distractor SFT, nearby Any added page cited: middle minus edges +31.25 pp (95% interval +17.19 to +45.31).
+
+Stability across all three orders:
+Frozen base, random: correctness changes for 4/32 questions; citation sets change for 6/32.
+Frozen base, nearby: correctness changes for 6/32 questions; citation sets change for 12/32.
+Clean SFT, random: correctness changes for 6/32 questions; citation sets change for 15/32.
+Clean SFT, nearby: correctness changes for 5/32 questions; citation sets change for 10/32.
+Distractor SFT, random: correctness changes for 7/32 questions; citation sets change for 2/32.
+Distractor SFT, nearby: correctness changes for 10/32 questions; citation sets change for 19/32.
+
+Interpretation:
+Distractor SFT has a clear nearby-middle citation weakness: it cites more added pages while still citing gold pages. Its absolute evidence F1 nevertheless remains above clean SFT in each nearby position.
+For random pages, distractor SFT makes no added-page citations in these three contexts. Its citation sets are more stable than clean SFT, although its answer correctness still changes with order.
+Clean SFT has identical aggregate random-context correctness at all three positions, but individual questions switch between correct and incorrect. Aggregate invariance does not establish question-level robustness.
+No model/type correctness or completeness middle-versus-edges interval excludes zero. These results do not establish a universal middle-position penalty for answer quality.
+
+Limits:
+These are behavioral citation/answer measurements, not attention maps or evidence of a particular internal mechanism. Each order has one sampled response under a matched seed; repeated seeds were not evaluated. Bootstrap intervals resample source documents, not independent responses, and do not include judge or training-seed uncertainty. Comparisons are exploratory, without multiple-comparison correction.
+Identical final-answer strings with conflicting correctness/completeness across positions: 0. This exact-match check does not validate paraphrases or the rubric.
+Citation stability ignores citation-list order. Correctness stability does not imply semantically identical answers.
+changed_questions.jsonl contains 89 model/type/question cases, including 38 with correctness flips. Cases are diagnostic examples, not unresolved judge reviews.
