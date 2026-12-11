@@ -1,0 +1,40 @@
+{
+  "conditions": {
+    "frozen": "/tmp/dpo8b_test32_b",
+    "clean_sft": "/tmp/dpo8b_test32_b",
+    "distractor_sft": "/tmp/dpo8b_test32_b",
+    "distractor_sft_dpo": "/tmp/dpo8b_test32_b"
+  },
+  "planned_questions": 144,
+  "valid_answers": {
+    "frozen": 144,
+    "clean_sft": 144,
+    "distractor_sft": 144,
+    "distractor_sft_dpo": 144
+  },
+  "judged_resolved": {
+    "frozen": 0,
+    "clean_sft": 0,
+    "distractor_sft": 0,
+    "distractor_sft_dpo": 0
+  },
+  "bootstrap": {
+    "unit": "source_document",
+    "repetitions": 5000,
+    "seed": 42
+  },
+  "shared_config": {
+    "model_id": "Qwen/Qwen3-VL-8B-Thinking",
+    "model_revision": "92f3c4b4feadd3a016ef468d103bb5f58b2a2c6b",
+    "precision": "bf16",
+    "responses": 1,
+    "response_seed": 1001,
+    "max_new_tokens": 8192,
+    "max_context_tokens": 32768,
+    "max_image_tokens": 1024,
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "attn_implementation": "sdpa",
+    "prompt_variant": "base"
+  }
+}
